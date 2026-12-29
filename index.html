@@ -636,6 +636,31 @@ body.dragging,body.dragging *{cursor:grabbing !important;-webkit-user-select:non
 #sfxToggle:active{transform:scale(.94)}
 body.edit-on #sfxToggle{bottom:84px}
 @media (max-width:640px){body.edit-on #sfxToggle{bottom:120px}}
+
+/* Modern Blue Glass admin dashboard */
+body.edit-on .uploader-banner{background:linear-gradient(100deg,rgba(29,78,216,.88),rgba(8,25,64,.92) 65%);border-bottom:1px solid rgba(147,197,253,.55);box-shadow:0 10px 34px rgba(37,99,235,.35);backdrop-filter:blur(16px) saturate(1.4)}
+body.edit-on .uploader-banner .badge-pill{background:linear-gradient(120deg,#2563eb,#38bdf8);color:#fff;box-shadow:0 4px 16px rgba(56,189,248,.45)}
+body.edit-on .banner-btn{background:rgba(255,255,255,.12);border:1px solid rgba(147,197,253,.45);border-radius:999px;backdrop-filter:blur(10px)}
+body.edit-on .banner-btn:hover{background:rgba(59,130,246,.55);border-color:#93c5fd}
+body.edit-on .banner-btn.green{background:linear-gradient(120deg,#1d4ed8,#38bdf8);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(56,189,248,.4)}
+body.edit-on .banner-btn.green:hover{background:linear-gradient(120deg,#2563eb,#60a5fa)}
+body.edit-on .banner-btn.danger{background:rgba(239,68,68,.18);border-color:rgba(252,165,165,.5);color:#fecaca}
+body.edit-on .save-toolbar{background:linear-gradient(100deg,rgba(8,25,64,.92),rgba(29,78,216,.82));border-top:1px solid rgba(147,197,253,.55);box-shadow:0 -12px 38px rgba(37,99,235,.4);backdrop-filter:blur(18px) saturate(1.4)}
+body.edit-on .status-indicator{background:#38bdf8;box-shadow:0 0 12px #38bdf8}
+body.edit-on .tbtn{background:rgba(255,255,255,.12);border:1px solid rgba(147,197,253,.45);border-radius:999px;color:#eff6ff;backdrop-filter:blur(10px)}
+body.edit-on .tbtn:hover{background:rgba(59,130,246,.55);border-color:#93c5fd;transform:translateY(-1px)}
+body.edit-on .tbtn.primary,body.edit-on .tbtn.success{background:linear-gradient(120deg,#1d4ed8,#38bdf8);border-color:transparent;color:#fff;box-shadow:0 6px 22px rgba(56,189,248,.45)}
+body.edit-on .pub-status{background:rgba(255,255,255,.12);border-color:rgba(147,197,253,.5);color:#dbeafe;backdrop-filter:blur(10px)}
+body.edit-on .admin-card-bar{background:rgba(8,25,64,.72);border:1px solid rgba(147,197,253,.5);border-radius:999px;backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(37,99,235,.35)}
+body.edit-on .ac-btn{background:rgba(255,255,255,.12);border-color:rgba(147,197,253,.45);border-radius:999px;color:#eff6ff}
+body.edit-on .ac-btn:hover{background:#2563eb;border-color:#93c5fd}
+body.edit-on .drag-handle{background:rgba(29,78,216,.82);border:1px solid rgba(147,197,253,.65);border-radius:999px;backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(37,99,235,.45)}
+body.edit-on .editor-sheet,body.edit-on .img-sheet,body.edit-on .export-sheet{background:linear-gradient(160deg,rgba(13,38,92,.96),rgba(7,20,52,.97));border:1px solid rgba(147,197,253,.55);border-radius:24px;box-shadow:0 30px 90px rgba(37,99,235,.45);backdrop-filter:blur(18px)}
+body.edit-on .form-input,body.edit-on .form-select{background:rgba(255,255,255,.09);border:1px solid rgba(147,197,253,.4);border-radius:12px;color:#fff}
+body.edit-on .form-input:focus,body.edit-on .form-select:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+body.edit-on #toast{background:linear-gradient(120deg,#1d4ed8,#38bdf8);color:#fff;border-radius:999px;box-shadow:0 12px 34px rgba(56,189,248,.45)}
+body.edit-on #secretFooter{outline:1.5px dashed rgba(96,165,250,.8);outline-offset:6px;border-radius:8px;cursor:text;user-select:text}
+body.edit-on #secretFooter:focus{outline:2px solid #38bdf8;background:rgba(59,130,246,.12)}
 </style>
 </head>
 <body>
@@ -752,7 +777,7 @@ body.edit-on #sfxToggle{bottom:84px}
   <p>Message the page, tell us the game and the slot, and we’ll get you set up.</p>
   <a class="btn hot" href="https://www.facebook.com/GameRentalService.grs.bd" target="_blank" rel="noopener">Inbox now to book your slot</a>
   <!-- Secret Trigger #2: Triple-click this footer note to open Admin password prompt -->
-  <p class="small" id="secretFooter" style="margin-top:28px;user-select:none">Fan-made showcase based on the Game Rental Service GRS BD Facebook post. Game artwork belongs to its respective publishers.</p>
+  <p class="small" id="secretFooter" style="margin-top:28px;user-select:none">© 2026 GRS BD · Game Rental Service. Game artwork belongs to its respective publishers.</p>
 </div></footer>
 
 <!-- Game Details Modal -->
@@ -972,7 +997,7 @@ let BUILD_ID = "0";
 /*__ORD_START__*/
 let MANUAL = {"G":false,"C":false};
 /*__ORD_END__*/
-const ADMIN_PASSWORD = "EhsanGrS99@#*";
+const ADMIN_PASSWORD = "akhan pin chilo";
 
 const FB = "https://www.facebook.com/GameRentalService.grs.bd";
 const escHtml = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -2266,6 +2291,8 @@ function markChanged(msg) {
 /* Secret Admin Unlock Triggers */
 function setEdit(on){
   document.body.classList.toggle("edit-on",on);
+  const sf=document.getElementById("secretFooter");
+  if(sf){ sf.contentEditable=on?"true":"false"; sf.title=on?"Click to edit footer text":""; }
   try{sessionStorage.setItem("grs_admin_unlocked",on?"1":"0");}catch(e){}
 }
 function lockAdmin(){
@@ -2306,6 +2333,7 @@ function attachSecretTripleClick(el) {
   if (!el) return;
   let clicks = 0, timer = null;
   el.addEventListener("click", () => {
+    if (el.id === "secretFooter" && document.body.classList.contains("edit-on")) return;
     clicks++;
     clearTimeout(timer);
     if (clicks >= 3) {
@@ -2318,6 +2346,23 @@ function attachSecretTripleClick(el) {
 }
 attachSecretTripleClick(document.getElementById("secretBadge"));
 attachSecretTripleClick(document.getElementById("secretFooter"));
+(function(){
+  const sf=document.getElementById("secretFooter");
+  if(!sf) return;
+  let before="";
+  sf.addEventListener("focus",()=>{ before=sf.textContent.trim(); });
+  sf.addEventListener("keydown",(e)=>{
+    if(e.key==="Enter"){ e.preventDefault(); sf.blur(); }
+    if(e.key==="Escape"){ sf.textContent=before; sf.blur(); }
+  });
+  sf.addEventListener("blur",()=>{
+    if(!document.body.classList.contains("edit-on")) return;
+    const now=sf.textContent.trim().replace(/\s+/g," ");
+    if(!now){ sf.textContent=before; return; }
+    sf.textContent=now;
+    if(now!==before) markChanged("Footer text updated");
+  });
+})();
 window.addEventListener("keydown", (e) => {
   if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
     e.preventDefault();
@@ -2926,6 +2971,7 @@ function generateExportHtml(buildId) {
   docClone.querySelectorAll("[data-sharkid],[data-sharklabel]").forEach(el => { el.removeAttribute("data-sharkid"); el.removeAttribute("data-sharklabel"); });
   docClone.querySelectorAll("style").forEach(el => { if (el.textContent.trim() === "undefined") el.remove(); });
   docClone.querySelectorAll('link[href*="family=Mulish"]').forEach(el => el.remove());
+  const sfClone = docClone.querySelector("#secretFooter"); if (sfClone) { sfClone.removeAttribute("contenteditable"); sfClone.removeAttribute("title"); }
   const ghMsgClone = docClone.querySelector("#ghMsg"); if (ghMsgClone) { ghMsgClone.textContent = ""; ghMsgClone.removeAttribute("style"); }
 
   // Rendered content is rebuilt by the script on load; never bake it into the file
