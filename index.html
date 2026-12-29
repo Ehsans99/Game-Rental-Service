@@ -3,6 +3,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GRS BD · Game Rental Service</title>
+<meta name="description" content="Rent PS4 and PS5 games in Bangladesh with GRS BD. Browse the latest drops and full collection, check 7, 14, 21 and 28 day rental prices, and book in Messenger.">
+<meta name="theme-color" content="#080c14">
+<link rel="canonical" href="https://grsbd.store/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GRS BD">
+<meta property="og:title" content="GRS BD · Game Rental Service">
+<meta property="og:description" content="Rent PS4 and PS5 games in Bangladesh. Browse latest drops, check rental prices and book in Messenger.">
+<meta property="og:url" content="https://grsbd.store/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c14'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%233b82f6' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet">
@@ -405,9 +415,9 @@ footer{padding:50px 0 90px;text-align:center;color:var(--mute);border-top:1px so
 footer h2{font-size:clamp(26px,4vw,38px)}
 
 /* modal */
-#modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);padding:20px}
+#modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);padding:16px}
 #modal.open{display:grid}
-.sheet{width:100%;max-width:620px;max-height:90vh;overflow-y:auto;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid #3b82f666;border-radius:20px;padding:24px;box-shadow:0 0 80px rgba(0,67,206,0.3);animation:pop .3s cubic-bezier(.2,.9,.2,1.2)}
+.sheet{width:100%;max-width:620px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid #3b82f666;border-radius:20px;padding:24px;box-shadow:0 0 80px rgba(0,67,206,0.3);animation:pop .3s cubic-bezier(.2,.9,.2,1.2)}
 @keyframes pop{from{opacity:0;transform:scale(.95) translateY(20px)}}
 .sh-top{display:flex;gap:16px;align-items:flex-start}
 .sh-top .modal-img-wrap {position:relative;width:96px;aspect-ratio:3/4;flex-shrink:0;}
@@ -608,8 +618,7 @@ body.dragging,body.dragging *{cursor:grabbing !important;-webkit-user-select:non
   .toolbar-btns::-webkit-scrollbar{display:none}
   .toolbar-btns .tbtn{flex:0 0 auto;white-space:nowrap;padding:7px 11px;font-size:12px}
   .pub-status{margin-left:0;font-size:10.5px;padding:2px 8px}
-  body.edit-on #sfxToggle{bottom:104px}
-  body.edit-on{padding-bottom:110px}
+    body.edit-on{padding-bottom:110px}
 }
 /* Live publish status */
 .pub-status{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--mute);background:rgba(15,23,42,.7)}
@@ -622,7 +631,7 @@ body.dragging,body.dragging *{cursor:grabbing !important;-webkit-user-select:non
 #ghModal ol{text-align:left;font-size:12.5px;color:var(--mute);margin:0 0 14px;padding-left:18px;line-height:1.55}
 #ghMsg{font-size:13px;min-height:18px;margin:0 0 10px}
 /* Sound toggle */
-#sfxToggle{position:fixed;left:16px;bottom:16px;z-index:90;width:46px;height:46px;border-radius:50%;border:1px solid rgba(96,165,250,.45);background:rgba(15,23,42,.88);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.5),0 0 14px rgba(37,99,235,.35);transition:transform .15s,box-shadow .15s}
+#sfxToggle{position:fixed;left:12px;bottom:12px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid rgba(96,165,250,.45);background:rgba(15,23,42,.88);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.5),0 0 14px rgba(37,99,235,.35);transition:transform .15s,box-shadow .15s}
 #sfxToggle:hover{transform:scale(1.08)}
 #sfxToggle:active{transform:scale(.94)}
 body.edit-on #sfxToggle{bottom:84px}
@@ -633,7 +642,7 @@ body.edit-on #sfxToggle{bottom:84px}
 
 <canvas id="embers"></canvas>
 
-<!-- Top Admin Bar (Strictly hidden unless unlocked with Admin PIN) -->
+<!-- Top Admin Bar (Strictly hidden unless unlocked with Admin password) -->
 <div class="uploader-banner">
   <div style="display:flex;align-items:center;gap:10px;">
     <span class="badge-pill">Admin Unlocked</span>
@@ -668,7 +677,7 @@ body.edit-on #sfxToggle{bottom:84px}
       </svg>
     </div>
     <div class="layer copy">
-      <!-- Secret Trigger #1: Triple-click this badge to open Admin PIN prompt -->
+      <!-- Secret Trigger #1: Triple-click this badge to open Admin password prompt -->
       <span class="badge" id="secretBadge">PS4 · PS5 · Bangladesh</span>
       <h1>GAME RENTAL<br><span class="blue-text">SERVICE · GRS</span></h1>
       <p class="sub">Play the newest blockbusters without paying full price. Pick a slot, pick your days, start downloading.</p>
@@ -725,7 +734,7 @@ body.edit-on #sfxToggle{bottom:84px}
     <input class="search" id="q" type="search" placeholder="Search games…" aria-label="Search games">
     <button class="fbtn on" data-f="">All</button>
     <button class="fbtn" data-f="PS5">PS5</button>
-    <button class="fbtn" data-f="PS4 / PS5">PS4 / PS5</button>
+    <button class="fbtn" data-f="PS4">PS4</button>
   </div>
   <div class="grid cg" id="cgrid"></div>
 </div></section>
@@ -742,7 +751,7 @@ body.edit-on #sfxToggle{bottom:84px}
   <h2>Ready to <span class="blue-text">ignite</span> your next game?</h2>
   <p>Message the page, tell us the game and the slot, and we’ll get you set up.</p>
   <a class="btn hot" href="https://www.facebook.com/GameRentalService.grs.bd" target="_blank" rel="noopener">Inbox now to book your slot</a>
-  <!-- Secret Trigger #2: Triple-click this footer note to open Admin PIN prompt -->
+  <!-- Secret Trigger #2: Triple-click this footer note to open Admin password prompt -->
   <p class="small" id="secretFooter" style="margin-top:28px;user-select:none">Fan-made showcase based on the Game Rental Service GRS BD Facebook post. Game artwork belongs to its respective publishers.</p>
 </div></footer>
 
@@ -750,13 +759,13 @@ body.edit-on #sfxToggle{bottom:84px}
 <div id="modal" role="dialog" aria-modal="true" aria-label="Game pricing"><div class="sheet" id="sheet"></div></div>
 
 
-<!-- Secret Admin PIN Modal -->
-<div id="pinModal" role="dialog" aria-modal="true" aria-label="Admin Unlock">
+<!-- Secret Admin Password Modal -->
+<div id="pinModal" role="dialog" aria-modal="true" aria-label="Admin Unlock" class="">
   <div class="editor-sheet" style="max-width:380px;text-align:center;">
     <h3 style="margin:0 0 8px;font-size:20px;">🔐 Admin Access</h3>
-    <p class="small" style="margin:0 0 16px;">Enter your secret Admin PIN to unlock game &amp; cover editing controls.</p>
+    <p class="small" style="margin:0 0 16px;">Enter your Admin password to unlock game &amp; cover editing controls.</p>
     <form onsubmit="verifyPin(event)">
-      <input type="password" id="pinInput" class="form-input" placeholder="Enter PIN…" style="width:100%;text-align:center;font-size:18px;letter-spacing:0.25em;margin-bottom:14px;" autocomplete="off">
+      <input type="password" id="pinInput" class="form-input" placeholder="Enter Password…" style="width:100%;text-align:center;font-size:18px;letter-spacing:0.08em;margin-bottom:14px;" autocomplete="current-password">
       <div style="display:flex;gap:8px;justify-content:center;">
         <button type="button" class="tbtn" onclick="closePinModal()">Cancel</button>
         <button type="submit" class="tbtn primary">Unlock Admin</button>
@@ -766,7 +775,7 @@ body.edit-on #sfxToggle{bottom:84px}
 </div>
 
 <!-- Live Publish (GitHub) Setup Modal -->
-<div id="ghModal" role="dialog" aria-modal="true" aria-label="Live publishing setup">
+<div id="ghModal" role="dialog" aria-modal="true" aria-label="Live publishing setup" class="">
   <div class="editor-sheet" style="max-width:460px;">
     <h3 style="margin:0 0 8px;font-size:20px;">🚀 Live publishing (GitHub)</h3>
     <p class="small" style="margin:0 0 12px;">Once set up on this device, every change you make publishes itself to your live site. Only a device with your token can publish.</p>
@@ -807,7 +816,7 @@ body.edit-on #sfxToggle{bottom:84px}
         <div class="form-group full">
           <label>Cover Image (Drag &amp; drop or click to upload)</label>
           <div class="cover-upload-preview" id="editorDropArea">
-            <img id="editorCoverPreview" src="" alt="Preview">
+            <img id="editorCoverPreview" alt="Preview">
             <div style="flex:1;">
               <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Game Box Art (3:4 Aspect Ratio)</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -908,367 +917,7 @@ body.edit-on #sfxToggle{bottom:84px}
       <button class="x" onclick="closeImageManager()">✕</button>
     </div>
     <p class="small" style="margin:0;">Pick or drop images for any title below:</p>
-    <div class="img-grid-review" id="imgReviewGrid"><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Phantom Blade Zero">Phantom Blade Zero</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Phantom Blade Zero')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: Modern Warfare 4">Call of Duty: Modern Warfare 4</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: Modern Warfare 4')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="The Witcher 3: Wild Hunt Remastered">The Witcher 3: Wild Hunt Remastered</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('The Witcher 3: Wild Hunt Remastered')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Silent Hill: Townfall">Silent Hill: Townfall</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Silent Hill: Townfall')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Control Resonant">Control Resonant</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Control Resonant')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="EA Sports FC 27">EA Sports FC 27</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('EA Sports FC 27')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Grand Theft Auto VI">Grand Theft Auto VI</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Grand Theft Auto VI')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Marvel’s Wolverine">Marvel’s Wolverine</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Marvel’s Wolverine')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Onimusha: Way of the Sword">Onimusha: Way of the Sword</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Onimusha: Way of the Sword')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="The Last of Us Part I">The Last of Us Part I</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('The Last of Us Part I')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="007 First Light">007 First Light</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('007 First Light')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Assassin’s Creed Black Flag Resynced">Assassin’s Creed Black Flag Resynced</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Assassin’s Creed Black Flag Resynced')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Astro Bot">Astro Bot</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Astro Bot')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Alan Wake 2 Deluxe Edition">Alan Wake 2 Deluxe Edition</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Alan Wake 2 Deluxe Edition')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Avatar: Frontiers of Pandora">Avatar: Frontiers of Pandora</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Avatar: Frontiers of Pandora')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Black Myth: Wukong">Black Myth: Wukong</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Black Myth: Wukong')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Bully">Bully</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Bully')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Batman: Arkham Collection">Batman: Arkham Collection</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Batman: Arkham Collection')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: Modern Warfare II">Call of Duty: Modern Warfare II</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: Modern Warfare II')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: Modern Warfare III">Call of Duty: Modern Warfare III</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: Modern Warfare III')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: Black Ops 6">Call of Duty: Black Ops 6</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: Black Ops 6')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: Black Ops 7">Call of Duty: Black Ops 7</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: Black Ops 7')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: Black Ops Cold War Cross-Gen">Call of Duty: Black Ops Cold War Cross-Gen</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: Black Ops Cold War Cross-Gen')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: Vanguard Cross-Gen">Call of Duty: Vanguard Cross-Gen</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: Vanguard Cross-Gen')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Call of Duty: WWII Gold Edition">Call of Duty: WWII Gold Edition</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Call of Duty: WWII Gold Edition')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Cyberpunk 2077">Cyberpunk 2077</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Cyberpunk 2077')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Clair Obscur: Expedition 33">Clair Obscur: Expedition 33</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Clair Obscur: Expedition 33')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Crimson Desert">Crimson Desert</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Crimson Desert')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="DOOM: The Dark Ages">DOOM: The Dark Ages</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('DOOM: The Dark Ages')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Death Stranding 2: On the Beach">Death Stranding 2: On the Beach</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Death Stranding 2: On the Beach')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Dying Light: The Beast">Dying Light: The Beast</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Dying Light: The Beast')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="EA Sports FC 26">EA Sports FC 26</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('EA Sports FC 26')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Elden Ring">Elden Ring</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Elden Ring')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Final Fantasy VII Rebirth">Final Fantasy VII Rebirth</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Final Fantasy VII Rebirth')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Gran Turismo 7">Gran Turismo 7</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Gran Turismo 7')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="God of War Ragnarök">God of War Ragnarök</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('God of War Ragnarök')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Grand Theft Auto V">Grand Theft Auto V</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Grand Theft Auto V')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="GTA Trilogy">GTA Trilogy</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('GTA Trilogy')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Gears of War: Reloaded">Gears of War: Reloaded</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Gears of War: Reloaded')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Ghost of Yotei">Ghost of Yotei</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Ghost of Yotei')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Hogwarts Legacy Deluxe Edition">Hogwarts Legacy Deluxe Edition</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Hogwarts Legacy Deluxe Edition')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Lost Soul Aside">Lost Soul Aside</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Lost Soul Aside')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Lies of P">Lies of P</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Lies of P')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Metro Saga Bundle">Metro Saga Bundle</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Metro Saga Bundle')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Mafia Trilogy">Mafia Trilogy</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Mafia Trilogy')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Mafia: The Old Country">Mafia: The Old Country</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Mafia: The Old Country')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Mortal Kombat 1">Mortal Kombat 1</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Mortal Kombat 1')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Metal Gear Solid Δ: Snake Eater">Metal Gear Solid Δ: Snake Eater</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Metal Gear Solid Δ: Snake Eater')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Nioh 3">Nioh 3</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Nioh 3')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="A Plague Tale: Innocence">A Plague Tale: Innocence</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('A Plague Tale: Innocence')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="A Plague Tale: Requiem">A Plague Tale: Requiem</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('A Plague Tale: Requiem')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Prince of Persia: The Lost Crown">Prince of Persia: The Lost Crown</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Prince of Persia: The Lost Crown')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Pragmata">Pragmata</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Pragmata')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Resident Evil 2 Deluxe Edition">Resident Evil 2 Deluxe Edition</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Resident Evil 2 Deluxe Edition')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Resident Evil 3">Resident Evil 3</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Resident Evil 3')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Resident Evil 4 Gold Edition">Resident Evil 4 Gold Edition</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Resident Evil 4 Gold Edition')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Resonance: A Plague Tale Legacy">Resonance: A Plague Tale Legacy</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Resonance: A Plague Tale Legacy')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Resident Evil Requiem">Resident Evil Requiem</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Resident Evil Requiem')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Red Dead Redemption 2">Red Dead Redemption 2</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Red Dead Redemption 2')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Stellar Blade">Stellar Blade</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Stellar Blade')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Marvel’s Spider-Man 2">Marvel’s Spider-Man 2</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Marvel’s Spider-Man 2')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Spider-Man: Miles Morales">Spider-Man: Miles Morales</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Spider-Man: Miles Morales')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Spider-Man Remastered">Spider-Man Remastered</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Spider-Man Remastered')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Silent Hill 2">Silent Hill 2</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Silent Hill 2')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Tekken 7">Tekken 7</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Tekken 7')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Tekken 8">Tekken 8</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Tekken 8')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="The Elder Scrolls IV: Oblivion Remastered">The Elder Scrolls IV: Oblivion Remastered</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('The Elder Scrolls IV: Oblivion Remastered')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="The Last of Us Part II">The Last of Us Part II</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('The Last of Us Part II')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="WWE 2K26">WWE 2K26</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('WWE 2K26')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="WWE 2K25">WWE 2K25</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('WWE 2K25')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="WWE 2K24">WWE 2K24</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('WWE 2K24')">Upload File</button>
-      
-    </div><div class="img-thumb-item">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%230c121e%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23475569%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3ENo%20cover%20yet%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
-      <div class="thumb-title" title="Warhammer 40,000: Space Marine 2">Warhammer 40,000: Space Marine 2</div>
-      <button class="upload-sm-btn" onclick="triggerPickImage('Warhammer 40,000: Space Marine 2')">Upload File</button>
-      
-    </div></div>
+    <div class="img-grid-review" id="imgReviewGrid"></div>
   </div>
 </div>
 
@@ -1305,13 +954,13 @@ body.edit-on #sfxToggle{bottom:84px}
 </div>
 
 <button id="sfxToggle" type="button" aria-label="Toggle sound effects" title="Sound effects on/off">🔊</button>
-<div id="toast"></div>
+<div id="toast" class=""></div>
 <input type="file" id="filePicker" accept="image/*">
 <input type="file" id="editorFilePicker" accept="image/*">
 
 <script>
 /* =========================================================
-   ADMIN SECURITY CONFIG (Change ADMIN_PIN to your own code)
+   ADMIN SECURITY CONFIG (Change ADMIN_PASSWORD to your own password)
    Unlock by:
    1. Triple-clicking the top "PS4 · PS5 · Bangladesh" badge
    2. Triple-clicking the footer copyright note
@@ -1323,9 +972,10 @@ let BUILD_ID = "0";
 /*__ORD_START__*/
 let MANUAL = {"G":false,"C":false};
 /*__ORD_END__*/
-const ADMIN_PIN = "9542";
+const ADMIN_PASSWORD = "akhan pin chilo";
 
 const FB = "https://www.facebook.com/GameRentalService.grs.bd";
+const escHtml = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const messengerLink = (game, slot, days, price) => {
   const hasPrice = price !== undefined && price !== null && price !== "" && price !== "Inbox" && price !== "Ask";
   const msg = hasPrice
@@ -1430,7 +1080,7 @@ let G = [
   {
     "n": "Phantom Blade Zero",
     "p": "PS5",
-    "d": "Release 29-10-2026",
+    "d": "Now available",
     "from": 500,
     "sec": [
       {
@@ -1483,7 +1133,7 @@ let G = [
   {
     "n": "Call of Duty: Modern Warfare 4",
     "p": "PS4 / PS5",
-    "d": "Release 23-10-2026",
+    "d": "Now available",
     "from": 500,
     "sec": [
       {
@@ -1530,7 +1180,7 @@ let G = [
       }
     ],
     "note": "Pre-booking. Campaign early access: 16-10-2026. The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-    "hot": "Pre-booking",
+    "hot": "New release",
     "rd": "2026-10-23"
   },
   {
@@ -1588,7 +1238,7 @@ let G = [
   {
     "n": "Silent Hill: Townfall",
     "p": "PS5",
-    "d": "Release 24-09-2026",
+    "d": "Now available",
     "from": 500,
     "sec": [
       {
@@ -1640,7 +1290,7 @@ let G = [
   {
     "n": "Control Resonant",
     "p": "PS5",
-    "d": "Release 24-09-2026",
+    "d": "Now available",
     "from": 500,
     "sec": [
       {
@@ -1692,7 +1342,7 @@ let G = [
   {
     "n": "EA Sports FC 27",
     "p": "PS5",
-    "d": "Release 25-09-2026",
+    "d": "Now available",
     "from": 500,
     "sec": [
       {
@@ -1783,7 +1433,7 @@ let G = [
   {
     "n": "Marvel’s Wolverine",
     "p": "PS5",
-    "d": "Release 15-09-2026",
+    "d": "Now available",
     "from": 500,
     "sec": [
       {
@@ -1835,7 +1485,7 @@ let G = [
   {
     "n": "Onimusha: Way of the Sword",
     "p": "PS5",
-    "d": "Release 04-09-2026",
+    "d": "Now available",
     "from": 500,
     "sec": [
       {
@@ -2640,14 +2290,14 @@ function closePinModal(){
 function verifyPin(e){
   e.preventDefault();
   const val = document.getElementById("pinInput").value.trim();
-  if (val === ADMIN_PIN) {
+  if (val === ADMIN_PASSWORD) {
     setEdit(true);
     closePinModal();
     SFX.play("unlock");
     showToast("Admin Mode Unlocked!");
   } else {
     SFX.play("error");
-    alert("Incorrect Admin PIN.");
+    alert("Incorrect Admin password.");
   }
 }
 
@@ -2723,7 +2373,8 @@ function buildAdminCardBar(gameName, sectionKey) {
 function renderMainGrid() {
   grid.innerHTML = "";
   document.getElementById("heroLatestCount").textContent = G.length;
-  sortGames(G, "G").forEach((g) => {
+  const qv = (document.getElementById("q")?.value || "").trim().toLowerCase();
+  sortGames(G, "G").filter(g => !qv || g.n.toLowerCase().includes(qv)).forEach((g) => {
     const c = document.createElement("div");
     c.className = "card" + (OUT.has(g.n) ? " out" : "");
     c.tabIndex = 0;
@@ -2740,17 +2391,17 @@ function renderMainGrid() {
       ${OUT.has(g.n) ? '<div class="ribbon">Rented out</div>' : ''}
       ${tag}
       <div class="cover-box">
-        <img class="cover" src="${imgUrl}" alt="${g.n} cover" loading="lazy">
+        <img class="cover" src="${imgUrl}" alt="${escHtml(g.n)} cover" loading="lazy">
         ${buildAdminCardBar(g.n, 'G')}
       </div>
       <div class="meta">
-        <h3>${g.n}</h3>
+        <h3>${escHtml(g.n)}</h3>
         <div class="chips">
-          <span class="chip">${g.p}</span>
-          ${g.hot ? `<span class="chip hot">${g.hot}</span>` : ""}
-          ${g.d ? `<span class="chip">${g.d}</span>` : ""}
+          <span class="chip">${escHtml(g.p)}</span>
+          ${g.hot ? `<span class="chip hot">${escHtml(g.hot)}</span>` : ""}
+          ${g.d ? `<span class="chip">${escHtml(g.d)}</span>` : ""}
         </div>
-        ${ g.s && g.s.length ? `<p class="dlc">${g.s.join(" · ")}</p>` : "" }
+        ${ g.s && g.s.length ? `<p class="dlc">${g.s.map(escHtml).join(" · ")}</p>` : "" }
         ${buildQuickDaysHtml(g)}
         <div class="more">View details &amp; slots →</div>
       </div>
@@ -2774,8 +2425,9 @@ const art = n => {
 
 function renderC() {
   cg.innerHTML = "";
-  const list = sortGames(C, "C").filter(g => (!fp || g.p === fp) && g.n.toLowerCase().includes(fq));
-  document.getElementById("cnt").textContent = `(${list.length} games)`;
+  const list = sortGames(C, "C").filter(g => (!fp || g.p.includes(fp)) && g.n.toLowerCase().includes(fq));
+  document.getElementById("cnt").textContent = `(${list.length} game${list.length === 1 ? "" : "s"})`;
+  if (!list.length) cg.innerHTML = '<p class="lead">No games found. Try another name or filter.</p>';
   list.forEach(g => {
     const c = document.createElement("div");
     c.className = "card cc" + (OUT.has(g.n) ? " out" : "");
@@ -2786,20 +2438,20 @@ function renderC() {
       : "";
 
     const coverHtml = imgUrl 
-      ? `<div class="cover-box"><img class="cover" src="${imgUrl}" alt="${g.n} cover" loading="lazy">${buildAdminCardBar(g.n, 'C')}</div>` 
-      : `<div class="cover-box"><div class="tile" style="${art(g.n)}"><span class="ini">${ini(g.n)}</span><span class="ttl">${g.n}</span></div>${buildAdminCardBar(g.n, 'C')}</div>`;
+      ? `<div class="cover-box"><img class="cover" src="${imgUrl}" alt="${escHtml(g.n)} cover" loading="lazy">${buildAdminCardBar(g.n, 'C')}</div>` 
+      : `<div class="cover-box"><div class="tile" style="${art(g.n)}"><span class="ini">${ini(g.n)}</span><span class="ttl">${escHtml(g.n)}</span></div>${buildAdminCardBar(g.n, 'C')}</div>`;
     
     c.innerHTML = `
       ${OUT.has(g.n) ? '<div class="ribbon">Rented out</div>' : ''}
       ${tagHtml}
       ${coverHtml}
       <div class="meta">
-        <h3>${g.n}</h3>
+        <h3>${escHtml(g.n)}</h3>
         <div class="chips">
-          <span class="chip">${g.p}</span>
-          ${g.hot ? `<span class="chip hot">${g.hot}</span>` : ""}
+          <span class="chip">${escHtml(g.p)}</span>
+          ${g.hot ? `<span class="chip hot">${escHtml(g.hot)}</span>` : ""}
         </div>
-        ${g.s && g.s.length ? `<p class="dlc">${g.s.join(" · ")}</p>` : ""}
+        ${g.s && g.s.length ? `<p class="dlc">${g.s.map(escHtml).join(" · ")}</p>` : ""}
         ${buildQuickDaysHtml(g)}
         <div class="more">View details &amp; book →</div>
       </div>`;
@@ -3165,6 +2817,7 @@ document.querySelectorAll(".fbtn").forEach(b => b.onclick = () => {
 });
 document.getElementById("q").oninput = e => {
   fq = e.target.value.trim().toLowerCase();
+  renderMainGrid();
   renderC();
 };
 
@@ -3176,11 +2829,11 @@ function openM(g, sectionKey = 'G') {
 
   const tbls = hasTables ? g.sec.map(s => `
     <div class="tbl">
-      <h4>${s.t}</h4>
+      <h4>${escHtml(s.t)}</h4>
       ${s.r.map(r => {
         const daysNum = r[0].split(" ")[0];
         const mLink = messengerLink(g.n, s.t, daysNum, r[1]);
-        return `<div class="row"><span>${r[0]}</span><b>${fmt(r[1])} BDT</b><a class="book-row-btn" href="${mLink}" target="_blank" rel="noopener">Book →</a></div>`;
+        return `<div class="row"><span>${escHtml(r[0])}</span><b>${fmt(r[1])} BDT</b><a class="book-row-btn" href="${mLink}" target="_blank" rel="noopener">Book →</a></div>`;
       }).join("")}
     </div>
   `).join("") : `
@@ -3196,16 +2849,16 @@ function openM(g, sectionKey = 'G') {
   S.innerHTML = `
     <div class="sh-top">
       <div class="modal-img-wrap">
-        <img src="${IMG[g.n] || defaultImg}" alt="">
+        <img src="${IMG[g.n] || defaultImg}" alt="${escHtml(g.n)} cover">
       </div>
       <div>
-        <h3>${g.n}</h3>
+        <h3>${escHtml(g.n)}</h3>
         <div class="chips">
-          <span class="chip">${g.p}</span>
-          ${g.d ? `<span class="chip">${g.d}</span>` : ""}
+          <span class="chip">${escHtml(g.p)}</span>
+          ${g.d ? `<span class="chip">${escHtml(g.d)}</span>` : ""}
           ${OUT.has(g.n) ? `<span class="chip" style="border-color:#ef4444;color:#fca5a5;">Rented Out</span>` : ""}
         </div>
-        ${g.s && g.s.length ? `<p class="dlc" style="margin-top:6px;">Included: ${g.s.join(" · ")}</p>` : ""}
+        ${g.s && g.s.length ? `<p class="dlc" style="margin-top:6px;">Included: ${g.s.map(escHtml).join(" · ")}</p>` : ""}
         <div class="edit-only" style="margin-top:8px;gap:6px;">
           <button class="tbtn" style="padding:5px 10px;font-size:11px;" onclick="closeM(); openGameEditor('${safeName}', '${sectionKey}')">✏️ Edit Game</button>
           <button class="tbtn" style="padding:5px 10px;font-size:11px;" onclick="triggerPickImage('${safeName}')">📷 Change Cover</button>
@@ -3214,7 +2867,7 @@ function openM(g, sectionKey = 'G') {
       <button class="x" aria-label="Close" id="cx">✕</button>
     </div>
     <div class="cols">${tbls}</div>
-    <p class="small">${g.note ? g.note + "<br>" : ""}${g.unit ? "" : "📌 We provide 1 or 2 extra days for download (depends on the game)."}</p>
+    <p class="small">${g.note ? escHtml(g.note) + "<br>" : ""}${g.unit ? "" : "📌 We provide 1 or 2 extra days for download (depends on the game)."}</p>
     <a class="btn hot" href="${messengerLink(g.n, 'Primary', '7', g.from)}" target="_blank" rel="noopener" style="display:block;text-align:center;">💬 Inbox now to book your slot</a>
   `;
   M.classList.add("open");
@@ -3243,8 +2896,8 @@ function openImageManager() {
     const item = document.createElement("div");
     item.className = "img-thumb-item";
     item.innerHTML = `
-      <img src="${IMG[g.n] || defaultImg}" alt="">
-      <div class="thumb-title" title="${g.n}">${g.n}</div>
+      <img src="${IMG[g.n] || defaultImg}" alt="${escHtml(g.n)} cover">
+      <div class="thumb-title" title="${escHtml(g.n)}">${escHtml(g.n)}</div>
       <button class="upload-sm-btn" onclick="triggerPickImage('${safeName}')">Upload File</button>
       ${IMG[g.n]?`<button class="rm-btn" onclick="removeCover('${safeName}')">Remove</button>`:''}
     `;
@@ -3266,9 +2919,17 @@ function generateExportHtml(buildId) {
   if (bodyClone) bodyClone.classList.remove("edit-on");
   docClone.querySelectorAll(".open").forEach(el => el.classList.remove("open"));
   docClone.querySelectorAll('script[data-bard-client-injected="true"]').forEach(el => el.remove());
+  // Strip browser-extension artifacts so they are never published
+  docClone.removeAttribute("nighteye");
+  docClone.querySelectorAll("grammarly-desktop-integration").forEach(el => el.remove());
+  if (bodyClone) { bodyClone.removeAttribute("data-new-gr-c-s-check-loaded"); bodyClone.removeAttribute("data-gr-ext-installed"); }
+  docClone.querySelectorAll("[data-sharkid],[data-sharklabel]").forEach(el => { el.removeAttribute("data-sharkid"); el.removeAttribute("data-sharklabel"); });
+  docClone.querySelectorAll("style").forEach(el => { if (el.textContent.trim() === "undefined") el.remove(); });
+  docClone.querySelectorAll('link[href*="family=Mulish"]').forEach(el => el.remove());
+  const ghMsgClone = docClone.querySelector("#ghMsg"); if (ghMsgClone) { ghMsgClone.textContent = ""; ghMsgClone.removeAttribute("style"); }
 
   // Rendered content is rebuilt by the script on load; never bake it into the file
-  ["grid","cgrid","subgrid","sheet"].forEach(id => { const el = docClone.querySelector("#" + id); if (el) el.innerHTML = ""; });
+  ["grid","cgrid","subgrid","sheet","imgReviewGrid"].forEach(id => { const el = docClone.querySelector("#" + id); if (el) el.innerHTML = ""; });
   const toastClone = docClone.querySelector("#toast"); if (toastClone) { toastClone.textContent = ""; toastClone.classList.remove("show"); }
   const mc = docClone.querySelector("#modifiedCount"); if (mc) mc.textContent = "0";
   const cvClone = docClone.querySelector("#embers"); if (cvClone) { cvClone.removeAttribute("width"); cvClone.removeAttribute("height"); }
@@ -3388,7 +3049,7 @@ hero.addEventListener("pointerleave", () => {
    Loud by default. Toggle with the speaker button (bottom-left).
    Change SFX_VOLUME (0 - 1.5) to make everything louder/quieter.
 ========================================================= */
-const SFX_VOLUME = 1.4;
+const SFX_VOLUME = 0.7;
 const SFX = (function(){
   let ctx = null, master = null, muted = false, lastHover = 0;
   try { muted = localStorage.getItem("grs_sfx_muted") === "1"; } catch(e) {}
@@ -3466,7 +3127,6 @@ const SFX = (function(){
     const c = e.target.closest(".card, .qbtn, .btn, .fbtn");
     if (c && !c.contains(e.relatedTarget)) SFX.play("hover");
   }, { passive:true });
-  document.addEventListener("input", e => { if (e.target.id === "q") SFX.play("hover"); }, { passive:true });
 })();
 
 
@@ -3476,7 +3136,7 @@ const SFX = (function(){
    after your last change. GitHub Pages then updates the live site.
    Optional: hard-code your repo below so it is pre-filled on every device.
 ========================================================= */
-const GH_DEFAULT = { repo: "/Game-Rental-Service", branch: "main", path: "index.html" };
+const GH_DEFAULT = { repo: "Ehsans99/Game-Rental-Service", branch: "main", path: "index.html" };
 const AUTO_PUBLISH_DELAY = 3000;
 function ghCfg(){
   let st = {}; try { st = JSON.parse(localStorage.getItem("grs_gh") || "{}"); } catch(e) {}
@@ -3703,5 +3363,6 @@ try {
   if (sessionStorage.getItem("grs_admin_unlocked") === "1") setEdit(true);
 } catch(e) {}
 </script>
+
 
 </body></html>
