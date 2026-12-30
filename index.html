@@ -825,7 +825,7 @@ section,[id]{scroll-margin-top:96px}
 a.wa-btn,button.wa-btn,.btn.wa-btn{background:#16a34a!important;background-image:none!important;color:#fff!important;border-color:#16a34a!important}
 .sheet a.wa-btn{background:#fff!important;color:#0f6b35!important;border:2px solid #1faa59!important}
 </style>
-</head>
+<style id="grs-premium-price-slot">.card{border:1px solid #e5d3a1!important;box-shadow:0 12px 28px rgba(10,31,68,.14)!important}.premium-price-slot{background:linear-gradient(145deg,#071633,#123a7a);border:1px solid #c9a45c;border-radius:12px;padding:10px;margin:10px 0;text-align:center}.pps-label{font-size:10px;letter-spacing:1px;color:#dbe7ff;font-weight:800}.pps-price{font-size:22px;font-weight:900;color:#f0d48a}.pps-line{height:1px;background:rgba(201,164,92,.55);margin:7px 0}.pps-slot{font-size:12px;font-weight:800}.premium-price-slot .slot-ok{color:#4ade80}.premium-price-slot .slot-low{color:#fbbf24}.premium-price-slot .slot-no{color:#f87171}.card .tag{display:none!important}</style></head>
 <body class="">
 
 <canvas id="embers"></canvas>
@@ -1436,6 +1436,7 @@ let GIFT_PRICES = {"10":1200,"25":3000,"50":6000,"100":12000};
 let OUT = new Set(OUT_LIST);
 const slotCount = name => OUT.has(name) ? 0 : (Number.isInteger(SLOT_COUNTS[name]) ? SLOT_COUNTS[name] : 2);
 const slotStatusHtml = name => { const n=slotCount(name); return `<div class="slot-status-card ${n===0?"slot-no":n===1?"slot-low":"slot-ok"}">● ${n===0?"Booked":n===1?"1 slot available":n+" slots available"}</div>`; };
+const priceSlotBoxHtml = g => { const n=slotCount(g.n); const slot=n===0?"Booked":n===1?"1 slot available":n+" slots available"; const cls=n===0?"slot-no":n===1?"slot-low":"slot-ok"; if(g.ask||!g.from) return `<div class="premium-price-slot"><div class="pps-label">PRICE</div><div class="pps-price">Ask us</div><div class="pps-line"></div><div class="pps-slot ${cls}">● ${slot}</div></div>`; return `<div class="premium-price-slot"><div class="pps-label">${g.unit?"LIFETIME FROM":"SECONDARY FROM · 7 DAYS"}</div><div class="pps-price">${fmt(g.from)} BDT</div><div class="pps-line"></div><div class="pps-slot ${cls}">● ${slot}</div></div>`; };
 function changeSlotCount(name, delta){ const next=Math.max(0,slotCount(name)+delta); SLOT_COUNTS[name]=next; if(next===0) OUT.add(name); else OUT.delete(name); markChanged(`"${name}" slots: ${next}`); renderMainGrid(); renderC(); }
 
 /*__G_START__*/
@@ -2451,9 +2452,7 @@ let G = [
   "n": "The Last of Us Part I",
   "p": "PS5",
   "d": "Featured in the post",
-  "ask": true,
-  "sec": [],
-  "note": "Price was not listed in the post. Inbox the page to ask about this title.",
+  "ask": false, "from": 300, "sec": [{"t":"Primary","r":[["7 Days",400],["14 Days",600],["21 Days",800],["28 Days",1000]]},{"t":"Secondary","r":[["7 Days",300],["14 Days",500],["21 Days",700],["28 Days",900]]}], "note": "",
   "rd": "2022-09-02"
  }
 ];
@@ -11435,7 +11434,6 @@ function renderMainGrid() {
 
     c.innerHTML = `
       ${OUT.has(g.n) ? '<div class="ribbon">Rented out</div>' : ''}
-      ${tag}
       <div class="cover-box">
         <img class="cover" src="${imgUrl}" alt="${escHtml(g.n)} cover" loading="lazy" decoding="async">
         ${buildAdminCardBar(g.n, 'G')}
@@ -11448,7 +11446,7 @@ function renderMainGrid() {
           ${g.d ? `<span class="chip">${escHtml(g.d)}</span>` : ""}
         </div>
         ${ g.s && g.s.length ? `<p class="dlc">${g.s.map(escHtml).join(" · ")}</p>` : "" }
-        ${slotStatusHtml(g.n)}
+        ${priceSlotBoxHtml(g)}
         ${buildQuickDaysHtml(g)}
         <div class="more">View details &amp; slots →</div>
       </div>
@@ -11490,7 +11488,6 @@ function renderC() {
     
     c.innerHTML = `
       ${OUT.has(g.n) ? '<div class="ribbon">Rented out</div>' : ''}
-      ${tagHtml}
       ${coverHtml}
       <div class="meta">
         <h3>${escHtml(g.n)}</h3>
@@ -11499,7 +11496,7 @@ function renderC() {
           ${g.hot ? `<span class="chip hot">${escHtml(g.hot)}</span>` : ""}
         </div>
         ${g.s && g.s.length ? `<p class="dlc">${g.s.map(escHtml).join(" · ")}</p>` : ""}
-        ${slotStatusHtml(g.n)}
+        ${priceSlotBoxHtml(g)}
         ${buildQuickDaysHtml(g)}
         <div class="more">View details &amp; book →</div>
       </div>`;
