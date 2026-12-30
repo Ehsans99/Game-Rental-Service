@@ -825,7 +825,7 @@ section,[id]{scroll-margin-top:96px}
 a.wa-btn,button.wa-btn,.btn.wa-btn{background:#16a34a!important;background-image:none!important;color:#fff!important;border-color:#16a34a!important}
 .sheet a.wa-btn{background:#fff!important;color:#0f6b35!important;border:2px solid #1faa59!important}
 </style>
-<style id="grs-premium-price-slot">.card{border:1px solid #e5d3a1!important;box-shadow:0 12px 28px rgba(10,31,68,.14)!important}.premium-price-slot{background:linear-gradient(145deg,#071633,#123a7a);border:1px solid #c9a45c;border-radius:12px;padding:10px;margin:10px 0;text-align:center}.pps-label{font-size:10px;letter-spacing:1px;color:#dbe7ff;font-weight:800}.pps-price{font-size:22px;font-weight:900;color:#f0d48a}.pps-line{height:1px;background:rgba(201,164,92,.55);margin:7px 0}.pps-slot{font-size:12px;font-weight:800}.premium-price-slot .slot-ok{color:#4ade80}.premium-price-slot .slot-low{color:#fbbf24}.premium-price-slot .slot-no{color:#f87171}.card .tag{display:none!important}</style></head>
+<style id="grs-premium-price-slot">.card{border:1px solid #e5d3a1!important;box-shadow:0 12px 28px rgba(10,31,68,.14)!important}.premium-price-slot{background:linear-gradient(145deg,#071633,#123a7a);border:1px solid #c9a45c;border-radius:12px;padding:10px;margin:10px 0;text-align:center}.pps-label{font-size:10px;letter-spacing:1px;color:#dbe7ff;font-weight:800}.pps-price{font-size:22px;font-weight:900;color:#f0d48a}.pps-line{height:1px;background:rgba(201,164,92,.55);margin:7px 0}.pps-slot{font-size:12px;font-weight:800}.premium-price-slot .slot-ok{color:#4ade80}.premium-price-slot .slot-low{color:#fbbf24}.premium-price-slot .slot-no{color:#f87171}.card .tag{display:none!important}</style><style id="grs-premium-platform-chip">.card .chip{background:linear-gradient(90deg,#071633,#123a7a)!important;color:#f0d48a!important;border:1px solid #c9a45c!important;border-radius:999px!important;padding:6px 12px!important;font-size:12px!important;font-weight:800!important;box-shadow:0 6px 16px rgba(10,31,68,.18)}.card .chip.hot{background:linear-gradient(90deg,#a9823f,#e8c87a)!important;color:#071633!important}</style></head>
 <body class="">
 
 <canvas id="embers"></canvas>
@@ -936,7 +936,7 @@ a.wa-btn,button.wa-btn,.btn.wa-btn{background:#16a34a!important;background-image
   <h2>Yearly <span class="blue-text">subscriptions</span></h2>
   <p class="lead">One fee for the year, unlimited exchanges, no return deadline.</p>
   <div class="subs" id="subgrid"></div>
-  <div class="note">📌 We provide 1 or 2 extra days for download (depends on the game). The additional 200 BDT charge on listed new releases applies only to the first month and is not added from the second month onward. Slots are limited, so inbox early.</div>
+  <div class="note">📌 We provide 1–2 extra days for download, depending on the game size. The additional 200 BDT charge on listed new releases applies only to the first month and is not added from the second month onward. Slots are limited, so inbox early.</div>
 </div></section>
 
 <section id="psplus"><div class="wrap"><h2>PS Plus <span class="blue-text">Subscription</span></h2><p class="lead">Premium, Deluxe &amp; Extra memberships for PS5. Select kore booking korun.</p><div class="info-grid">
@@ -978,7 +978,7 @@ a.wa-btn,button.wa-btn,.btn.wa-btn{background:#16a34a!important;background-image
     <details class="faq-item" open><summary>How do I rent a game?</summary><p>Select your game on the website and message us on Messenger or WhatsApp. After payment, send us your transaction ID or the last 3 digits of your payment number.</p></details>
     <details class="faq-item"><summary>How will I receive the account?</summary><p>We provide account access by <b>QR code login only</b> within <b>5–10 minutes</b> after payment is received. We do not provide the account password or email. Full instructions will be given on Messenger.</p></details>
     <details class="faq-item"><summary>What's the difference between Primary &amp; Secondary accounts?</summary><p><b>Primary Account:</b> You can download games from the PlayStation Library and play them using your own PSN account. Your trophies and achievements will be earned on your main PlayStation account.</p><p><b>Secondary Account:</b> You can download and play games only through the provided PSN account. Your trophies and achievements will be earned on the provided rental account.</p><p>Apart from this difference, both options offer the same core gaming experience. Choose the option that suits you best and enjoy gaming!</p></details>
-    <details class="faq-item"><summary>When does my rental time start?</summary><p>Your rental time starts when the account is logged in for you. A 7-day rental includes <b>7 days + 1 extra day for download</b>.</p></details>
+    <details class="faq-item"><summary>When does my rental time start?</summary><p>Your rental time starts when the account is logged in for you. A 7-day rental includes <b>7 days + 1–2 extra days for download, depending on the game size</b>.</p></details>
     <details class="faq-item"><summary>What is your refund policy?</summary><p><b>No refund after payment is received.</b></p></details>
     <details class="faq-item"><summary>Do you provide support?</summary><p>We provide <b>24-hour support</b> on Messenger and WhatsApp. Message us if you need any help.</p></details>
   </div>
@@ -11962,7 +11962,7 @@ function openM(g, sectionKey = 'G') {
       <div class="wish-grid"><button class="wish-btn" id="wishBtn">${WISH.includes(g.n)?"♥ Wishlisted":"♡ Wishlist"}</button></div>
       
     </div>
-    <p class="small">${cleanNote(g) ? escHtml(cleanNote(g)) + "<br>" : ""}${g.unit ? "" : "📌 We provide 1 or 2 extra days for download (depends on the game)."}</p>
+    <p class="small">${cleanNote(g) ? escHtml(cleanNote(g)) + "<br>" : ""}${g.unit ? "" : "📌 We provide 1–2 extra days for download, depending on the game size."}</p>
   `;
   const updateBuy = () => {
     const platform=document.getElementById("buyPlatform").value;
