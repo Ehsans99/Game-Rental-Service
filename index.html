@@ -12459,7 +12459,7 @@ updatePsPlus();updatePsExtra();updatePsPremium();renderGiftOptions();updateGift(
 <script id="grs-premium-final-js">
 (function(){
  function chips(){
-  document.querySelectorAll('#sheet .buy-select').forEach(function(sel){
+  document.querySelectorAll('.buy-select').forEach(function(sel){
    if(sel.dataset.chipped)return;sel.dataset.chipped='1';
    var row=document.createElement('div');row.className='chip-row';
    Array.from(sel.options).forEach(function(opt){
