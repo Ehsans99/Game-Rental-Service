@@ -866,7 +866,7 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
 
 <div class="topbar"><button class="menu-btn grs-diamond-menu" onclick="document.getElementById('sideMenu').classList.add('open')">☰</button><div class="top-logo">GRS <span>BD</span></div><input class="top-search" type="search" placeholder="Search games..." oninput="document.getElementById('q').value=this.value;document.getElementById('q').dispatchEvent(new Event('input'))"><button class="menu-btn top-search-btn" aria-label="Search games" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('q').focus(),500)">⌕</button><button id="themeToggle" type="button" aria-label="Toggle day night mode">☾ Night</button><button class="top-cart" onclick="openCart()">Cart <span id="cartCountTop">0</span></button></div>
 <div class="side-menu" id="sideMenu" onclick="if(event.target===this)this.classList.remove('open')"><div class="side-panel"><button class="side-close" onclick="document.getElementById('sideMenu').classList.remove('open')">✕</button><div class="top-logo">GRS <span>BD</span></div>
-<a href="#top">⌂ Home</a><a href="#collection">🎮 Game Collection <span>▼</span></a><div class="submenu"><a href="#collection" onclick="menuFilter('PS5')">PlayStation 5</a><a href="#collection" onclick="menuFilter('PS4')">PlayStation 4</a><a href="#games">New Arrivals</a><a href="#collection" onclick="menuFilter('')">PS5 &amp; PS4 Games Collection</a></div><a href="#subs">👑 Subscription <span>▼</span></a><div class="submenu"><a href="#subs">GRS BD Games Subscription</a><a href="#psplus">PS Plus Subscription</a></div><a href="#gift">🎀 Gift Card</a><a href="#procedure">📋 Rental Procedure</a><a href="#faq">❓ FAQ English</a><a href="#faq-bangla">❓ FAQ Bangla</a><a href="#terms">📄 Terms and Conditions</a><a href="#" onclick="openCart();return false" style="color:#38bdf8">🛒 Cart / Checkout</a></div></div>
+<a href="#top">⌂ Home</a><a href="#collection">🎮 Game Collection <span>▼</span></a><div class="submenu"><a href="#collection" onclick="menuFilter('PS5')">PlayStation 5</a><a href="#collection" onclick="menuFilter('PS4')">PlayStation 4</a><a href="#games">New Arrivals</a><a href="#collection" onclick="menuFilter('')">PS5 &amp; PS4 Games Collection</a><div class="menu-cat-title">GAME CATEGORY</div><a href="#collection" onclick="menuCategory('Action')">⚔️ Action</a><a href="#collection" onclick="menuCategory('Horror')">👻 Horror</a><a href="#collection" onclick="menuCategory('RPG')">🧙 RPG</a><a href="#collection" onclick="menuCategory('Racing')">🏎️ Racing</a><a href="#collection" onclick="menuCategory('Sports')">⚽ Sports</a><a href="#collection" onclick="menuCategory('Shooter')">🎯 Shooter</a><a href="#collection" onclick="menuCategory('Adventure')">🗺️ Adventure</a><a href="#collection" onclick="menuCategory('Casual')">🎈 Casual</a></div><a href="#subs">👑 Subscription <span>▼</span></a><div class="submenu"><a href="#subs">GRS BD Games Subscription</a><a href="#psplus">PS Plus Subscription</a></div><a href="#gift">🎀 Gift Card</a><a href="#procedure">📋 Rental Procedure</a><a href="#faq">❓ FAQ English</a><a href="#faq-bangla">❓ FAQ Bangla</a><a href="#terms">📄 Terms and Conditions</a><a href="#" onclick="openCart();return false" style="color:#38bdf8">🛒 Cart / Checkout</a></div></div>
 <nav class="bottom-nav"><a href="#top">⌂<br>Home</a><a href="#collection">🎮<br>Games</a><a href="#psplus">👑<br>PS Plus</a><button onclick="openCart()">🛒<br>Cart</button><a href="#faq">?<br>FAQ</a></nav>
 <main>
 <header class="hero" id="top">
@@ -907,7 +907,7 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
   </div>
 </header>
 
-<section id="games"><div class="wrap">
+<section id="grsCategories"><div class="wrap"><div class="grs-cat-head"><h2>Browse by <span>category</span></h2><small>Swipe →</small></div><div class="grs-cat-row"><button class="grs-cat-tile" onclick="menuCategory('Action');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">⚔️</span><b>Action</b><small>44 games</small></button><button class="grs-cat-tile" onclick="menuCategory('Horror');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">👻</span><b>Horror</b><small>23 games</small></button><button class="grs-cat-tile" onclick="menuCategory('RPG');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">🧙</span><b>RPG</b><small>30 games</small></button><button class="grs-cat-tile" onclick="menuCategory('Racing');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">🏎️</span><b>Racing</b><small>7 games</small></button><button class="grs-cat-tile" onclick="menuCategory('Sports');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">⚽</span><b>Sports</b><small>8 games</small></button><button class="grs-cat-tile" onclick="menuCategory('Shooter');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">🎯</span><b>Shooter</b><small>30 games</small></button><button class="grs-cat-tile" onclick="menuCategory('Adventure');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">🗺️</span><b>Adventure</b><small>52 games</small></button><button class="grs-cat-tile" onclick="menuCategory('Casual');document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><span class="grs-cat-icon">🎈</span><b>Casual</b><small>14 games</small></button></div></div></section><section id="games"><div class="wrap">
   <div class="sec-head">
     <div>
       <h2>Latest <span class="blue-text">drops</span></h2>
@@ -950,6 +950,7 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
     <button class="fbtn" data-f="PS5">PS5</button>
     <button class="fbtn" data-f="PS4">PS4</button>
   </div>
+  <div class="cat-tools" aria-label="Game categories"><button class="cbtn on" data-cat="">All Categories</button><button class="cbtn" data-cat="Action">⚔️ Action</button><button class="cbtn" data-cat="Horror">👻 Horror</button><button class="cbtn" data-cat="RPG">🧙 RPG</button><button class="cbtn" data-cat="Racing">🏎️ Racing</button><button class="cbtn" data-cat="Sports">⚽ Sports</button><button class="cbtn" data-cat="Shooter">🎯 Shooter</button><button class="cbtn" data-cat="Adventure">🗺️ Adventure</button><button class="cbtn" data-cat="Casual">🎈 Casual</button></div>
   <div class="grid cg" id="cgrid"></div>
 </div></section>
 
@@ -1546,7 +1547,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-01-15"
+  "rd": "2027-01-15",
+  "cat": "Adventure"
  },
  {
   "n": "Forza Horizon 6",
@@ -1601,7 +1603,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-01-26"
+  "rd": "2027-01-26",
+  "cat": "Racing"
  },
  {
   "n": "Until Dawn 2",
@@ -1656,7 +1659,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-01-28"
+  "rd": "2027-01-28",
+  "cat": "Horror"
  },
  {
   "n": "Metro 2039",
@@ -1711,7 +1715,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-02-04"
+  "rd": "2027-02-04",
+  "cat": "Shooter"
  },
  {
   "n": "Tomb Raider: Legacy of Atlantis",
@@ -1766,7 +1771,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-02-12"
+  "rd": "2027-02-12",
+  "cat": "Adventure"
  },
  {
   "n": "Persona 4 Revival",
@@ -1821,7 +1827,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-02-18"
+  "rd": "2027-02-18",
+  "cat": "RPG"
  },
  {
   "n": "Fable",
@@ -1876,7 +1883,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-02-23"
+  "rd": "2027-02-23",
+  "cat": "RPG"
  },
  {
   "n": "Wo Long 2: Wings of Ember",
@@ -1931,7 +1939,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-03-04"
+  "rd": "2027-03-04",
+  "cat": "Action"
  },
  {
   "n": "Spyro: A Realm Beyond",
@@ -1986,7 +1995,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-04-02"
+  "rd": "2027-04-02",
+  "cat": "Casual"
  },
  {
   "n": "Final Fantasy VII Revelation",
@@ -2041,7 +2051,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-04-08"
+  "rd": "2027-04-08",
+  "cat": "RPG"
  },
  {
   "n": "Grand Theft Auto VI",
@@ -2076,14 +2087,54 @@ let G = [
       5500
      ]
     ]
+   },
+   {
+    "t": "Rent · Ultimate Primary",
+    "r": [
+     [
+      "7 Days",
+      1500
+     ],
+     [
+      "14 Days",
+      2000
+     ],
+     [
+      "21 Days",
+      2500
+     ],
+     [
+      "28 Days",
+      3000
+     ]
+    ]
+   },
+   {
+    "t": "Rent · Ultimate Secondary",
+    "r": [
+     [
+      "7 Days",
+      1300
+     ],
+     [
+      "14 Days",
+      1800
+     ],
+     [
+      "21 Days",
+      2300
+     ],
+     [
+      "28 Days",
+      2800
+     ]
+    ]
    }
-   ,
-   {"t":"Rent · Ultimate Primary","r":[["7 Days",1500],["14 Days",2000],["21 Days",2500],["28 Days",3000]]},
-   {"t":"Rent · Ultimate Secondary","r":[["7 Days",1300],["14 Days",1800],["21 Days",2300],["28 Days",2800]]}
   ],
   "note": "US region account. Lifetime, permanent, digital access. Secure and reliable service, fast activation, full customer support. Limited slots available.",
   "rd": "2026-11-19",
-  "pin": true
+  "pin": true,
+  "cat": "Adventure"
  },
  {
   "n": "Phantom Blade Zero",
@@ -2136,7 +2187,8 @@ let G = [
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
   "hot": "New release",
-  "rd": "2026-10-29"
+  "rd": "2026-10-29",
+  "cat": "Action"
  },
  {
   "n": "Call of Duty: Modern Warfare 4",
@@ -2189,7 +2241,8 @@ let G = [
   ],
   "note": "Pre-booking. Campaign early access: 16-10-2026. The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
   "hot": "Pre-booking",
-  "rd": "2026-10-23"
+  "rd": "2026-10-23",
+  "cat": "Shooter"
  },
  {
   "n": "The Witcher 3: Wild Hunt Remastered",
@@ -2241,7 +2294,8 @@ let G = [
    }
   ],
   "note": "",
-  "rd": "2026-09-29"
+  "rd": "2026-09-29",
+  "cat": "RPG"
  },
  {
   "n": "EA Sports FC 27",
@@ -2293,7 +2347,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2026-09-25"
+  "rd": "2026-09-25",
+  "cat": "Sports"
  },
  {
   "n": "Silent Hill: Townfall",
@@ -2345,7 +2400,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2026-09-24"
+  "rd": "2026-09-24",
+  "cat": "Horror"
  },
  {
   "n": "Control Resonant",
@@ -2397,7 +2453,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2026-09-24"
+  "rd": "2026-09-24",
+  "cat": "Action"
  },
  {
   "n": "Marvel’s Wolverine",
@@ -2449,7 +2506,8 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2026-09-15"
+  "rd": "2026-09-15",
+  "cat": "Action"
  },
  {
   "n": "Onimusha: Way of the Sword",
@@ -2501,14 +2559,62 @@ let G = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2026-09-04"
+  "rd": "2026-09-04",
+  "cat": "Action"
  },
  {
   "n": "The Last of Us Part I",
   "p": "PS5",
   "d": "Featured in the post",
-  "ask": false, "from": 300, "sec": [{"t":"Primary","r":[["7 Days",400],["14 Days",600],["21 Days",800],["28 Days",1000]]},{"t":"Secondary","r":[["7 Days",300],["14 Days",500],["21 Days",700],["28 Days",900]]}], "note": "",
-  "rd": "2022-09-02"
+  "ask": false,
+  "from": 300,
+  "sec": [
+   {
+    "t": "Primary",
+    "r": [
+     [
+      "7 Days",
+      400
+     ],
+     [
+      "14 Days",
+      600
+     ],
+     [
+      "21 Days",
+      800
+     ],
+     [
+      "28 Days",
+      1000
+     ]
+    ]
+   },
+   {
+    "t": "Secondary",
+    "r": [
+     [
+      "7 Days",
+      300
+     ],
+     [
+      "14 Days",
+      500
+     ],
+     [
+      "21 Days",
+      700
+     ],
+     [
+      "28 Days",
+      900
+     ]
+    ]
+   }
+  ],
+  "note": "",
+  "rd": "2022-09-02",
+  "cat": "Adventure"
  }
 ];
 /*__G_END__*/
@@ -2568,7 +2674,8 @@ let C = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-12-31"
+  "rd": "2027-12-31",
+  "cat": "Casual"
  },
  {
   "n": "Kena: Scars of Kosmora",
@@ -2623,7 +2730,8 @@ let C = [
    }
   ],
   "note": "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.",
-  "rd": "2027-12-31"
+  "rd": "2027-12-31",
+  "cat": "Adventure"
  },
  {
   "n": "Ace Combat 8: Wings of Theve",
@@ -2678,7 +2786,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-12-31"
+  "rd": "2026-12-31",
+  "cat": "Shooter"
  },
  {
   "n": "The Blood of Dawnwalker",
@@ -2733,7 +2842,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-12-31"
+  "rd": "2026-12-31",
+  "cat": "RPG"
  },
  {
   "n": "Life is Strange: Reunion",
@@ -2788,7 +2898,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-12-31"
+  "rd": "2026-12-31",
+  "cat": "Casual"
  },
  {
   "n": "The Wolf Among Us Remastered",
@@ -2843,7 +2954,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-10-29"
+  "rd": "2026-10-29",
+  "cat": "Casual"
  },
  {
   "n": "Resonance: A Plague Tale Legacy",
@@ -2898,7 +3010,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-08-27"
+  "rd": "2026-08-27",
+  "cat": "Adventure"
  },
  {
   "n": "Assassin’s Creed Black Flag Resynced",
@@ -2953,7 +3066,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-07-09"
+  "rd": "2026-07-09",
+  "cat": "Adventure"
  },
  {
   "n": "007 First Light",
@@ -3008,7 +3122,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-05-27"
+  "rd": "2026-05-27",
+  "cat": "Adventure"
  },
  {
   "n": "Saros",
@@ -3063,7 +3178,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-04-30"
+  "rd": "2026-04-30",
+  "cat": "Action"
  },
  {
   "n": "Pragmata",
@@ -3118,7 +3234,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-04-17"
+  "rd": "2026-04-17",
+  "cat": "Shooter"
  },
  {
   "n": "Crimson Desert",
@@ -3173,7 +3290,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-03-19"
+  "rd": "2026-03-19",
+  "cat": "RPG"
  },
  {
   "n": "WWE 2K26",
@@ -3228,7 +3346,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-03-13"
+  "rd": "2026-03-13",
+  "cat": "Sports"
  },
  {
   "n": "Resident Evil Requiem (Deluxe Edition)",
@@ -3283,7 +3402,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-02-27"
+  "rd": "2026-02-27",
+  "cat": "Horror"
  },
  {
   "n": "Reanimal",
@@ -3338,7 +3458,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-02-13"
+  "rd": "2026-02-13",
+  "cat": "Horror"
  },
  {
   "n": "Nioh 3",
@@ -3393,7 +3514,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2026-02-06"
+  "rd": "2026-02-06",
+  "cat": "Action"
  },
  {
   "n": "Call of Duty: Black Ops 7",
@@ -3448,7 +3570,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-11-14"
+  "rd": "2025-11-14",
+  "cat": "Shooter"
  },
  {
   "n": "ARC Raiders",
@@ -3503,7 +3626,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-10-30"
+  "rd": "2025-10-30",
+  "cat": "Shooter"
  },
  {
   "n": "Dispatch",
@@ -3558,7 +3682,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-10-22"
+  "rd": "2025-10-22",
+  "cat": "Casual"
  },
  {
   "n": "Ninja Gaiden 4",
@@ -3613,7 +3738,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-10-21"
+  "rd": "2025-10-21",
+  "cat": "Action"
  },
  {
   "n": "Battlefield 6",
@@ -3668,7 +3794,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-10-10"
+  "rd": "2025-10-10",
+  "cat": "Shooter"
  },
  {
   "n": "Little Nightmares III",
@@ -3723,7 +3850,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-10-10"
+  "rd": "2025-10-10",
+  "cat": "Horror"
  },
  {
   "n": "Ghost of Yotei",
@@ -3780,7 +3908,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-10-02"
+  "rd": "2025-10-02",
+  "cat": "Adventure"
  },
  {
   "n": "EA Sports FC 26",
@@ -3835,7 +3964,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-09-26"
+  "rd": "2025-09-26",
+  "cat": "Sports"
  },
  {
   "n": "Silent Hill f",
@@ -3890,7 +4020,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-09-25"
+  "rd": "2025-09-25",
+  "cat": "Horror"
  },
  {
   "n": "Dying Light: The Beast",
@@ -3945,7 +4076,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-09-19"
+  "rd": "2025-09-19",
+  "cat": "Horror"
  },
  {
   "n": "Borderlands 4",
@@ -4000,7 +4132,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-09-12"
+  "rd": "2025-09-12",
+  "cat": "Shooter"
  },
  {
   "n": "Hell is Us",
@@ -4055,7 +4188,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-09-04"
+  "rd": "2025-09-04",
+  "cat": "Action"
  },
  {
   "n": "Lost Soul Aside",
@@ -4110,7 +4244,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-08-29"
+  "rd": "2025-08-29",
+  "cat": "Action"
  },
  {
   "n": "Metal Gear Solid Δ: Snake Eater (Deluxe Edition)",
@@ -4165,7 +4300,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-08-28"
+  "rd": "2025-08-28",
+  "cat": "Action"
  },
  {
   "n": "Gears of War: Reloaded",
@@ -4220,7 +4356,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-08-26"
+  "rd": "2025-08-26",
+  "cat": "Shooter"
  },
  {
   "n": "Mafia: The Old Country",
@@ -4275,7 +4412,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-08-08"
+  "rd": "2025-08-08",
+  "cat": "Adventure"
  },
  {
   "n": "Wuchang: Fallen Feathers",
@@ -4330,7 +4468,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-07-24"
+  "rd": "2025-07-24",
+  "cat": "Action"
  },
  {
   "n": "Death Stranding 2: On the Beach",
@@ -4385,7 +4524,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-06-26"
+  "rd": "2025-06-26",
+  "cat": "Adventure"
  },
  {
   "n": "Elden Ring Nightreign",
@@ -4440,7 +4580,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-05-30"
+  "rd": "2025-05-30",
+  "cat": "RPG"
  },
  {
   "n": "DOOM: The Dark Ages",
@@ -4495,7 +4636,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-05-15"
+  "rd": "2025-05-15",
+  "cat": "Shooter"
  },
  {
   "n": "Forza Horizon 5",
@@ -4550,7 +4692,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-04-29"
+  "rd": "2025-04-29",
+  "cat": "Racing"
  },
  {
   "n": "Days Gone Remastered",
@@ -4605,7 +4748,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-04-25"
+  "rd": "2025-04-25",
+  "cat": "Action"
  },
  {
   "n": "Clair Obscur: Expedition 33",
@@ -4660,7 +4804,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-04-24"
+  "rd": "2025-04-24",
+  "cat": "RPG"
  },
  {
   "n": "The Elder Scrolls IV: Oblivion Remastered",
@@ -4715,7 +4860,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-04-22"
+  "rd": "2025-04-22",
+  "cat": "RPG"
  },
  {
   "n": "Indiana Jones and the Great Circle",
@@ -4770,7 +4916,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-04-17"
+  "rd": "2025-04-17",
+  "cat": "Adventure"
  },
  {
   "n": "Assassin's Creed Shadows",
@@ -4825,7 +4972,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-03-20"
+  "rd": "2025-03-20",
+  "cat": "Adventure"
  },
  {
   "n": "WWE 2K25",
@@ -4880,7 +5028,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-03-14"
+  "rd": "2025-03-14",
+  "cat": "Sports"
  },
  {
   "n": "Split Fiction",
@@ -4935,7 +5084,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-03-06"
+  "rd": "2025-03-06",
+  "cat": "Casual"
  },
  {
   "n": "Monster Hunter Wilds",
@@ -4990,7 +5140,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-02-28"
+  "rd": "2025-02-28",
+  "cat": "RPG"
  },
  {
   "n": "Like a Dragon: Pirate Yakuza in Hawaii",
@@ -5045,7 +5196,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-02-21"
+  "rd": "2025-02-21",
+  "cat": "RPG"
  },
  {
   "n": "Kingdom Come: Deliverance II",
@@ -5100,7 +5252,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-02-04"
+  "rd": "2025-02-04",
+  "cat": "RPG"
  },
  {
   "n": "Dynasty Warriors: Origins",
@@ -5155,7 +5308,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2025-01-17"
+  "rd": "2025-01-17",
+  "cat": "Action"
  },
  {
   "n": "Horizon Zero Dawn Remastered",
@@ -5210,7 +5364,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-10-31"
+  "rd": "2024-10-31",
+  "cat": "Adventure"
  },
  {
   "n": "Dragon Age: The Veilguard",
@@ -5265,7 +5420,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-10-31"
+  "rd": "2024-10-31",
+  "cat": "RPG"
  },
  {
   "n": "Call of Duty: Black Ops 6",
@@ -5320,7 +5476,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-10-25"
+  "rd": "2024-10-25",
+  "cat": "Shooter"
  },
  {
   "n": "Dragon Ball: Sparking! Zero",
@@ -5375,7 +5532,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-10-11"
+  "rd": "2024-10-11",
+  "cat": "Action"
  },
  {
   "n": "Metaphor: ReFantazio",
@@ -5430,7 +5588,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-10-11"
+  "rd": "2024-10-11",
+  "cat": "RPG"
  },
  {
   "n": "Silent Hill 2",
@@ -5485,7 +5644,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-10-08"
+  "rd": "2024-10-08",
+  "cat": "Horror"
  },
  {
   "n": "Until Dawn",
@@ -5540,7 +5700,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-10-04"
+  "rd": "2024-10-04",
+  "cat": "Horror"
  },
  {
   "n": "EA Sports FC 25",
@@ -5595,7 +5756,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-09-27"
+  "rd": "2024-09-27",
+  "cat": "Sports"
  },
  {
   "n": "Warhammer 40,000: Space Marine 2",
@@ -5650,7 +5812,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-09-09"
+  "rd": "2024-09-09",
+  "cat": "Shooter"
  },
  {
   "n": "Astro Bot",
@@ -5705,7 +5868,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-09-06"
+  "rd": "2024-09-06",
+  "cat": "Casual"
  },
  {
   "n": "Star Wars Outlaws",
@@ -5760,7 +5924,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-08-30"
+  "rd": "2024-08-30",
+  "cat": "Adventure"
  },
  {
   "n": "Black Myth: Wukong",
@@ -5815,7 +5980,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-08-20"
+  "rd": "2024-08-20",
+  "cat": "Action"
  },
  {
   "n": "Stellar Blade",
@@ -5870,7 +6036,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-04-26"
+  "rd": "2024-04-26",
+  "cat": "Action"
  },
  {
   "n": "Dragon's Dogma 2",
@@ -5925,7 +6092,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-03-22"
+  "rd": "2024-03-22",
+  "cat": "RPG"
  },
  {
   "n": "Rise of the Ronin",
@@ -5980,7 +6148,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-03-22"
+  "rd": "2024-03-22",
+  "cat": "Action"
  },
  {
   "n": "WWE 2K24",
@@ -6035,7 +6204,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-03-08"
+  "rd": "2024-03-08",
+  "cat": "Sports"
  },
  {
   "n": "Final Fantasy VII Rebirth",
@@ -6090,7 +6260,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-02-29"
+  "rd": "2024-02-29",
+  "cat": "RPG"
  },
  {
   "n": "Brothers: A Tale of Two Sons Remake",
@@ -6145,7 +6316,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-02-28"
+  "rd": "2024-02-28",
+  "cat": "Casual"
  },
  {
   "n": "Banishers: Ghosts of New Eden",
@@ -6200,7 +6372,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-02-13"
+  "rd": "2024-02-13",
+  "cat": "Action"
  },
  {
   "n": "Helldivers 2",
@@ -6255,7 +6428,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-02-08"
+  "rd": "2024-02-08",
+  "cat": "Shooter"
  },
  {
   "n": "Persona 3 Reload",
@@ -6310,7 +6484,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-02-02"
+  "rd": "2024-02-02",
+  "cat": "RPG"
  },
  {
   "n": "Tekken 8",
@@ -6365,7 +6540,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-01-26"
+  "rd": "2024-01-26",
+  "cat": "Action"
  },
  {
   "n": "Like a Dragon: Infinite Wealth",
@@ -6420,7 +6596,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-01-26"
+  "rd": "2024-01-26",
+  "cat": "RPG"
  },
  {
   "n": "The Last of Us Part II",
@@ -6475,7 +6652,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-01-19"
+  "rd": "2024-01-19",
+  "cat": "Adventure"
  },
  {
   "n": "Prince of Persia: The Lost Crown",
@@ -6532,7 +6710,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2024-01-18"
+  "rd": "2024-01-18",
+  "cat": "Adventure"
  },
  {
   "n": "Avatar: Frontiers of Pandora (Complete Edition)",
@@ -6587,7 +6766,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-12-07"
+  "rd": "2023-12-07",
+  "cat": "Adventure"
  },
  {
   "n": "Call of Duty: Modern Warfare III",
@@ -6642,7 +6822,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-11-10"
+  "rd": "2023-11-10",
+  "cat": "Shooter"
  },
  {
   "n": "RoboCop: Rogue City (Alex Murphy Edition)",
@@ -6697,7 +6878,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-11-02"
+  "rd": "2023-11-02",
+  "cat": "Shooter"
  },
  {
   "n": "Batman: Arkham Collection",
@@ -6756,7 +6938,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-11-01"
+  "rd": "2023-11-01",
+  "cat": "Adventure"
  },
  {
   "n": "Alan Wake 2 Deluxe Edition",
@@ -6813,7 +6996,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-10-27"
+  "rd": "2023-10-27",
+  "cat": "Horror"
  },
  {
   "n": "UFC 5",
@@ -6868,7 +7052,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-10-27"
+  "rd": "2023-10-27",
+  "cat": "Sports"
  },
  {
   "n": "Marvel’s Spider-Man 2",
@@ -6923,7 +7108,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-10-20"
+  "rd": "2023-10-20",
+  "cat": "Adventure"
  },
  {
   "n": "Assassin's Creed Mirage",
@@ -6978,7 +7164,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-10-05"
+  "rd": "2023-10-05",
+  "cat": "Adventure"
  },
  {
   "n": "EA Sports FC 24",
@@ -7033,7 +7220,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-09-29"
+  "rd": "2023-09-29",
+  "cat": "Sports"
  },
  {
   "n": "Lies of P",
@@ -7088,7 +7276,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-09-19"
+  "rd": "2023-09-19",
+  "cat": "Action"
  },
  {
   "n": "Mortal Kombat 1",
@@ -7145,7 +7334,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-09-19"
+  "rd": "2023-09-19",
+  "cat": "Action"
  },
  {
   "n": "The Crew Motorfest",
@@ -7200,7 +7390,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-09-14"
+  "rd": "2023-09-14",
+  "cat": "Racing"
  },
  {
   "n": "Baldur's Gate 3",
@@ -7255,7 +7446,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-09-06"
+  "rd": "2023-09-06",
+  "cat": "RPG"
  },
  {
   "n": "Armored Core VI",
@@ -7310,7 +7502,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-08-25"
+  "rd": "2023-08-25",
+  "cat": "Action"
  },
  {
   "n": "Red Dead Redemption",
@@ -7365,7 +7558,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-08-17"
+  "rd": "2023-08-17",
+  "cat": "Adventure"
  },
  {
   "n": "Final Fantasy XVI",
@@ -7420,7 +7614,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-06-22"
+  "rd": "2023-06-22",
+  "cat": "RPG"
  },
  {
   "n": "Street Fighter 6",
@@ -7475,7 +7670,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-06-02"
+  "rd": "2023-06-02",
+  "cat": "Action"
  },
  {
   "n": "Star Wars Jedi: Survivor",
@@ -7530,7 +7726,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-04-28"
+  "rd": "2023-04-28",
+  "cat": "Adventure"
  },
  {
   "n": "Dead Island 2",
@@ -7585,7 +7782,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-04-21"
+  "rd": "2023-04-21",
+  "cat": "Shooter"
  },
  {
   "n": "Resident Evil 4 Gold Edition",
@@ -7640,7 +7838,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-03-24"
+  "rd": "2023-03-24",
+  "cat": "Horror"
  },
  {
   "n": "Hogwarts Legacy Deluxe Edition",
@@ -7695,7 +7894,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-02-10"
+  "rd": "2023-02-10",
+  "cat": "RPG"
  },
  {
   "n": "Dead Space",
@@ -7750,7 +7950,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-01-27"
+  "rd": "2023-01-27",
+  "cat": "Horror"
  },
  {
   "n": "Hitman: World of Assassination Deluxe Edition",
@@ -7805,7 +8006,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2023-01-26"
+  "rd": "2023-01-26",
+  "cat": "Adventure"
  },
  {
   "n": "Need for Speed Unbound",
@@ -7860,7 +8062,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-12-02"
+  "rd": "2022-12-02",
+  "cat": "Racing"
  },
  {
   "n": "Evil West",
@@ -7915,7 +8118,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-11-22"
+  "rd": "2022-11-22",
+  "cat": "Action"
  },
  {
   "n": "God of War Ragnarök",
@@ -7970,7 +8174,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-11-09"
+  "rd": "2022-11-09",
+  "cat": "Action"
  },
  {
   "n": "Call of Duty: Modern Warfare II",
@@ -8025,7 +8230,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-10-28"
+  "rd": "2022-10-28",
+  "cat": "Shooter"
  },
  {
   "n": "A Plague Tale: Requiem",
@@ -8080,7 +8286,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-10-18"
+  "rd": "2022-10-18",
+  "cat": "Adventure"
  },
  {
   "n": "Spider-Man Remastered",
@@ -8135,7 +8342,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-08-12"
+  "rd": "2022-08-12",
+  "cat": "Adventure"
  },
  {
   "n": "Stray",
@@ -8190,7 +8398,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-07-19"
+  "rd": "2022-07-19",
+  "cat": "Casual"
  },
  {
   "n": "Gran Turismo 7",
@@ -8245,7 +8454,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-03-04"
+  "rd": "2022-03-04",
+  "cat": "Racing"
  },
  {
   "n": "Elden Ring",
@@ -8300,7 +8510,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-02-25"
+  "rd": "2022-02-25",
+  "cat": "RPG"
  },
  {
   "n": "Horizon Forbidden West",
@@ -8355,7 +8566,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-02-18"
+  "rd": "2022-02-18",
+  "cat": "Adventure"
  },
  {
   "n": "Dying Light 2",
@@ -8410,7 +8622,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2022-02-04"
+  "rd": "2022-02-04",
+  "cat": "Horror"
  },
  {
   "n": "GTA Trilogy",
@@ -8469,7 +8682,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-11-11"
+  "rd": "2021-11-11",
+  "cat": "Adventure"
  },
  {
   "n": "Call of Duty: Vanguard Cross-Gen",
@@ -8524,7 +8738,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-11-05"
+  "rd": "2021-11-05",
+  "cat": "Shooter"
  },
  {
   "n": "Marvel's Guardians of the Galaxy",
@@ -8579,7 +8794,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-10-26"
+  "rd": "2021-10-26",
+  "cat": "Action"
  },
  {
   "n": "Far Cry 6",
@@ -8634,7 +8850,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-10-07"
+  "rd": "2021-10-07",
+  "cat": "Shooter"
  },
  {
   "n": "Alan Wake Remastered",
@@ -8689,7 +8906,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-10-05"
+  "rd": "2021-10-05",
+  "cat": "Horror"
  },
  {
   "n": "Death Stranding Director's Cut",
@@ -8744,7 +8962,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-09-24"
+  "rd": "2021-09-24",
+  "cat": "Adventure"
  },
  {
   "n": "Kena: Bridge of Spirits",
@@ -8799,7 +9018,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-09-21"
+  "rd": "2021-09-21",
+  "cat": "Adventure"
  },
  {
   "n": "Ghost of Tsushima Director's Cut",
@@ -8854,7 +9074,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-08-20"
+  "rd": "2021-08-20",
+  "cat": "Adventure"
  },
  {
   "n": "Metro Saga Bundle",
@@ -8913,7 +9134,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-06-18"
+  "rd": "2021-06-18",
+  "cat": "Shooter"
  },
  {
   "n": "Ratchet & Clank: Rift Apart",
@@ -8968,7 +9190,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-06-11"
+  "rd": "2021-06-11",
+  "cat": "Casual"
  },
  {
   "n": "Final Fantasy VII Remake Intergrade",
@@ -9023,7 +9246,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-06-10"
+  "rd": "2021-06-10",
+  "cat": "RPG"
  },
  {
   "n": "Mass Effect Legendary Edition",
@@ -9082,7 +9306,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-05-14"
+  "rd": "2021-05-14",
+  "cat": "RPG"
  },
  {
   "n": "Resident Evil Village",
@@ -9137,7 +9362,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-05-07"
+  "rd": "2021-05-07",
+  "cat": "Horror"
  },
  {
   "n": "Returnal",
@@ -9192,7 +9418,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-04-30"
+  "rd": "2021-04-30",
+  "cat": "Action"
  },
  {
   "n": "It Takes Two",
@@ -9247,7 +9474,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-03-26"
+  "rd": "2021-03-26",
+  "cat": "Casual"
  },
  {
   "n": "Little Nightmares II",
@@ -9302,7 +9530,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2021-02-11"
+  "rd": "2021-02-11",
+  "cat": "Horror"
  },
  {
   "n": "Cyberpunk 2077",
@@ -9359,7 +9588,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-12-10"
+  "rd": "2020-12-10",
+  "cat": "RPG"
  },
  {
   "n": "Mortal Kombat 11 Ultimate",
@@ -9414,7 +9644,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-11-17"
+  "rd": "2020-11-17",
+  "cat": "Action"
  },
  {
   "n": "Call of Duty: Black Ops Cold War Cross-Gen",
@@ -9469,7 +9700,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-11-13"
+  "rd": "2020-11-13",
+  "cat": "Shooter"
  },
  {
   "n": "Spider-Man: Miles Morales",
@@ -9524,7 +9756,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-11-12"
+  "rd": "2020-11-12",
+  "cat": "Adventure"
  },
  {
   "n": "Devil May Cry 5 Special Edition",
@@ -9579,7 +9812,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-11-12"
+  "rd": "2020-11-12",
+  "cat": "Action"
  },
  {
   "n": "Demon's Souls",
@@ -9634,7 +9868,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-11-12"
+  "rd": "2020-11-12",
+  "cat": "Action"
  },
  {
   "n": "Yakuza: Like a Dragon",
@@ -9689,7 +9924,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-11-10"
+  "rd": "2020-11-10",
+  "cat": "RPG"
  },
  {
   "n": "Assassin's Creed Valhalla",
@@ -9744,7 +9980,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-11-10"
+  "rd": "2020-11-10",
+  "cat": "Adventure"
  },
  {
   "n": "Watch Dogs: Legion",
@@ -9799,7 +10036,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-10-29"
+  "rd": "2020-10-29",
+  "cat": "Adventure"
  },
  {
   "n": "Mafia Trilogy",
@@ -9858,7 +10096,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-09-25"
+  "rd": "2020-09-25",
+  "cat": "Adventure"
  },
  {
   "n": "Borderlands: The Legendary Collection",
@@ -9917,7 +10156,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-05-29"
+  "rd": "2020-05-29",
+  "cat": "Shooter"
  },
  {
   "n": "Resident Evil 3",
@@ -9972,7 +10212,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-04-03"
+  "rd": "2020-04-03",
+  "cat": "Horror"
  },
  {
   "n": "Nioh 2",
@@ -10027,7 +10268,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-03-13"
+  "rd": "2020-03-13",
+  "cat": "Action"
  },
  {
   "n": "Yakuza 5 Remastered",
@@ -10082,7 +10324,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-02-11"
+  "rd": "2020-02-11",
+  "cat": "Action"
  },
  {
   "n": "Dragon Ball Z: Kakarot",
@@ -10137,7 +10380,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2020-01-17"
+  "rd": "2020-01-17",
+  "cat": "RPG"
  },
  {
   "n": "Star Wars Jedi: Fallen Order",
@@ -10192,7 +10436,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-11-15"
+  "rd": "2019-11-15",
+  "cat": "Adventure"
  },
  {
   "n": "Need for Speed Heat",
@@ -10247,7 +10492,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-11-08"
+  "rd": "2019-11-08",
+  "cat": "Racing"
  },
  {
   "n": "Persona 5 Royal",
@@ -10302,7 +10548,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-10-31"
+  "rd": "2019-10-31",
+  "cat": "RPG"
  },
  {
   "n": "Yakuza 4 Remastered",
@@ -10357,7 +10604,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-10-29"
+  "rd": "2019-10-29",
+  "cat": "Action"
  },
  {
   "n": "Call of Duty: Modern Warfare (2019)",
@@ -10412,7 +10660,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-10-25"
+  "rd": "2019-10-25",
+  "cat": "Shooter"
  },
  {
   "n": "Borderlands 3",
@@ -10467,7 +10716,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-09-13"
+  "rd": "2019-09-13",
+  "cat": "Shooter"
  },
  {
   "n": "Yakuza 3 Remastered",
@@ -10522,7 +10772,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-08-20"
+  "rd": "2019-08-20",
+  "cat": "Action"
  },
  {
   "n": "Erica",
@@ -10577,7 +10828,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-08-19"
+  "rd": "2019-08-19",
+  "cat": "Casual"
  },
  {
   "n": "A Plague Tale: Innocence",
@@ -10632,7 +10884,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-05-14"
+  "rd": "2019-05-14",
+  "cat": "Adventure"
  },
  {
   "n": "Sekiro: Shadows Die Twice",
@@ -10687,7 +10940,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-03-22"
+  "rd": "2019-03-22",
+  "cat": "Action"
  },
  {
   "n": "Far Cry New Dawn",
@@ -10742,7 +10996,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-02-15"
+  "rd": "2019-02-15",
+  "cat": "Shooter"
  },
  {
   "n": "Resident Evil 2 Deluxe Edition",
@@ -10797,7 +11052,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2019-01-25"
+  "rd": "2019-01-25",
+  "cat": "Horror"
  },
  {
   "n": "Battlefield V Definitive Edition",
@@ -10852,7 +11108,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-11-20"
+  "rd": "2018-11-20",
+  "cat": "Shooter"
  },
  {
   "n": "Red Dead Redemption 2",
@@ -10907,7 +11164,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-10-26"
+  "rd": "2018-10-26",
+  "cat": "Adventure"
  },
  {
   "n": "Assassin's Creed Odyssey",
@@ -10962,7 +11220,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-10-05"
+  "rd": "2018-10-05",
+  "cat": "Adventure"
  },
  {
   "n": "Yakuza Kiwami 2",
@@ -11017,7 +11276,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-08-28"
+  "rd": "2018-08-28",
+  "cat": "Action"
  },
  {
   "n": "Far Cry 3 Classic Edition",
@@ -11072,7 +11332,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-05-29"
+  "rd": "2018-05-29",
+  "cat": "Shooter"
  },
  {
   "n": "Detroit: Become Human",
@@ -11127,7 +11388,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-05-25"
+  "rd": "2018-05-25",
+  "cat": "Adventure"
  },
  {
   "n": "God of War (2018)",
@@ -11182,7 +11444,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-04-20"
+  "rd": "2018-04-20",
+  "cat": "Action"
  },
  {
   "n": "Yakuza 6: The Song of Life",
@@ -11237,7 +11500,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-04-17"
+  "rd": "2018-04-17",
+  "cat": "Action"
  },
  {
   "n": "Far Cry 5",
@@ -11292,7 +11556,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-03-27"
+  "rd": "2018-03-27",
+  "cat": "Shooter"
  },
  {
   "n": "A Way Out",
@@ -11347,7 +11612,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-03-23"
+  "rd": "2018-03-23",
+  "cat": "Casual"
  },
  {
   "n": "Kingdom Come: Deliverance",
@@ -11402,7 +11668,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2018-02-13"
+  "rd": "2018-02-13",
+  "cat": "RPG"
  },
  {
   "n": "L.A. Noire",
@@ -11457,7 +11724,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-11-14"
+  "rd": "2017-11-14",
+  "cat": "Adventure"
  },
  {
   "n": "Need for Speed Payback",
@@ -11512,7 +11780,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-11-10"
+  "rd": "2017-11-10",
+  "cat": "Racing"
  },
  {
   "n": "Call of Duty: WWII Gold Edition",
@@ -11567,7 +11836,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-11-03"
+  "rd": "2017-11-03",
+  "cat": "Shooter"
  },
  {
   "n": "The Evil Within 2",
@@ -11622,7 +11892,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-10-13"
+  "rd": "2017-10-13",
+  "cat": "Horror"
  },
  {
   "n": "Yakuza Kiwami",
@@ -11677,7 +11948,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-08-29"
+  "rd": "2017-08-29",
+  "cat": "Action"
  },
  {
   "n": "Uncharted: The Lost Legacy",
@@ -11732,7 +12004,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-08-22"
+  "rd": "2017-08-22",
+  "cat": "Adventure"
  },
  {
   "n": "Tekken 7",
@@ -11787,7 +12060,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-06-02"
+  "rd": "2017-06-02",
+  "cat": "Action"
  },
  {
   "n": "Little Nightmares",
@@ -11842,7 +12116,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-04-28"
+  "rd": "2017-04-28",
+  "cat": "Horror"
  },
  {
   "n": "Outlast 2",
@@ -11897,7 +12172,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-04-25"
+  "rd": "2017-04-25",
+  "cat": "Horror"
  },
  {
   "n": "NieR: Automata",
@@ -11952,7 +12228,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-03-07"
+  "rd": "2017-03-07",
+  "cat": "RPG"
  },
  {
   "n": "Yakuza 0",
@@ -12007,7 +12284,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2017-01-24"
+  "rd": "2017-01-24",
+  "cat": "Action"
  },
  {
   "n": "Assassin's Creed: The Ezio Collection",
@@ -12066,7 +12344,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2016-11-15"
+  "rd": "2016-11-15",
+  "cat": "Adventure"
  },
  {
   "n": "Watch Dogs 2",
@@ -12121,7 +12400,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2016-11-15"
+  "rd": "2016-11-15",
+  "cat": "Adventure"
  },
  {
   "n": "Uncharted 4: A Thief's End",
@@ -12176,7 +12456,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2016-05-10"
+  "rd": "2016-05-10",
+  "cat": "Adventure"
  },
  {
   "n": "Bully",
@@ -12231,7 +12512,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2016-04-12"
+  "rd": "2016-04-12",
+  "cat": "Adventure"
  },
  {
   "n": "Ratchet & Clank",
@@ -12286,7 +12568,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2016-04-12"
+  "rd": "2016-04-12",
+  "cat": "Casual"
  },
  {
   "n": "Assassin's Creed Syndicate",
@@ -12341,7 +12624,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2015-10-23"
+  "rd": "2015-10-23",
+  "cat": "Adventure"
  },
  {
   "n": "Uncharted: The Nathan Drake Collection",
@@ -12396,7 +12680,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2015-10-09"
+  "rd": "2015-10-09",
+  "cat": "Adventure"
  },
  {
   "n": "God of War III Remastered",
@@ -12451,7 +12736,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2015-07-14"
+  "rd": "2015-07-14",
+  "cat": "Action"
  },
  {
   "n": "Bloodborne",
@@ -12506,7 +12792,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2015-03-24"
+  "rd": "2015-03-24",
+  "cat": "Action"
  },
  {
   "n": "Far Cry 4",
@@ -12561,7 +12848,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2014-11-18"
+  "rd": "2014-11-18",
+  "cat": "Shooter"
  },
  {
   "n": "The Evil Within",
@@ -12616,7 +12904,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2014-10-14"
+  "rd": "2014-10-14",
+  "cat": "Horror"
  },
  {
   "n": "inFAMOUS First Light",
@@ -12671,7 +12960,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2014-08-26"
+  "rd": "2014-08-26",
+  "cat": "Adventure"
  },
  {
   "n": "Watch Dogs",
@@ -12726,7 +13016,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2014-05-27"
+  "rd": "2014-05-27",
+  "cat": "Adventure"
  },
  {
   "n": "inFAMOUS Second Son",
@@ -12781,7 +13072,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2014-03-21"
+  "rd": "2014-03-21",
+  "cat": "Adventure"
  },
  {
   "n": "Outlast",
@@ -12836,7 +13128,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2014-02-04"
+  "rd": "2014-02-04",
+  "cat": "Horror"
  },
  {
   "n": "Grand Theft Auto V",
@@ -12891,7 +13184,8 @@ let C = [
    }
   ],
   "note": "",
-  "rd": "2013-09-17"
+  "rd": "2013-09-17",
+  "cat": "Adventure"
  }
 ];
 /*__C_END__*/
@@ -13173,7 +13467,7 @@ function renderMainGrid() {
   });
 }
 
-let fp = "", fq = "";
+let fp = "", fq = "", fc = "";
 const ini = n => n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,3).map(w=>w[0]).join("").toUpperCase();
 const art = n => {
   let h = 0;
@@ -13184,8 +13478,8 @@ const art = n => {
 
 function renderC() {
   cg.innerHTML = "";
-  const list = sortGames(C, "C").filter(g => (!fp || g.p.includes(fp)) && g.n.toLowerCase().includes(fq));
-  document.getElementById("cnt").textContent = fq?`(${list.length} game${list.length===1?"":"s"} found)`:`(${list.length} games)`;
+  const source = fc ? [...G, ...C.filter(c=>!G.some(x=>x.n===c.n))] : sortGames(C, "C"); const list = source.filter(g => (!fc || g.cat===fc) && (!fp || g.p.includes(fp)) && g.n.toLowerCase().includes(fq));
+  document.getElementById("cnt").textContent = fc?`(${fc}: ${list.length} games)`:(fq?`(${list.length} game${list.length===1?"":"s"} found)`:`(${list.length} games)`);
   if (!list.length) cg.innerHTML = '<p class="lead">No games found. Try another name or filter.</p>';
   list.forEach(g => {
     const c = document.createElement("div");
@@ -13600,6 +13894,8 @@ document.querySelectorAll(".fbtn").forEach(b => b.onclick = () => {
   fp = b.dataset.f;
   renderC();
 });
+window.menuCategory = c => { document.getElementById('sideMenu').classList.remove('open'); const b=document.querySelector(`.cbtn[data-cat="${c}"]`); if(b) b.click(); };
+document.querySelectorAll(".cbtn").forEach(b => b.onclick = () => { document.querySelectorAll(".cbtn").forEach(x=>x.classList.remove("on")); b.classList.add("on"); fc=b.dataset.cat; renderC(); });
 document.getElementById("q").oninput = e => {
   fq = e.target.value.trim().toLowerCase();
   renderMainGrid();
@@ -14257,4 +14553,4 @@ body.night .topbar{background:linear-gradient(135deg,#04122f,#071b4d 60%,#0d2b66
 body.night .topbar .top-logo{color:#fff!important}
 body.night .topbar #themeToggle{background:#f5c542!important;color:#071b4d!important}
 @media(max-width:640px){.topbar{gap:6px!important;padding:10px 9px!important}.topbar .top-logo{font-size:21px!important}.topbar .grs-diamond-menu{width:38px!important;height:38px!important}.topbar .top-search-btn{height:38px!important;padding:0 10px!important}.topbar #themeToggle{padding:8px 9px!important;font-size:12px!important}.topbar .top-cart{padding:9px 10px!important;font-size:13px!important}}
-</style><style id="grs-full-hero">html,body{margin:0;width:100%;max-width:none!important}main{width:100%!important;max-width:none!important;margin:0!important;transform:none!important}.hero{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}.hero .stage{width:100vw!important;max-width:none!important;margin:0!important}.hero .layer.copy{width:min(1180px,100%)!important;max-width:1180px!important;margin-inline:auto!important}.hero .layer.glow{inset:0!important;width:100%!important}html{overflow-x:clip!important;max-width:100vw!important}body{overflow-x:clip!important;max-width:100vw!important}main,footer,section,.wrap{max-width:100vw!important;box-sizing:border-box!important}.wrap{width:100%!important}</style></body></html>
+</style><style id="grs-full-hero">html,body{margin:0;width:100%;max-width:none!important}main{width:100%!important;max-width:none!important;margin:0!important;transform:none!important}.hero{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}.hero .stage{width:100vw!important;max-width:none!important;margin:0!important}.hero .layer.copy{width:min(1180px,100%)!important;max-width:1180px!important;margin-inline:auto!important}.hero .layer.glow{inset:0!important;width:100%!important}html{overflow-x:clip!important;max-width:100vw!important}body{overflow-x:clip!important;max-width:100vw!important}main,footer,section,.wrap{max-width:100vw!important;box-sizing:border-box!important}.wrap{width:100%!important}</style><style id="grs-game-category">.cat-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.cbtn{padding:9px 13px;border-radius:999px;border:1px solid #d9bd7a;background:#fff;color:#10204a;font:inherit;font-weight:700;cursor:pointer}.cbtn.on{background:#102a63;color:#f2d27c;border-color:#d9bd7a}body.night .cbtn{background:#0d2447;color:#fff}body.night .cbtn.on{background:#d9bd7a;color:#10204a}.menu-cat-title{font:700 11px Arial;letter-spacing:2px;color:#8a6a1f;padding:12px 4px 2px}</style><style id="grs-category-tiles-final">.bottom-nav{display:none!important}body{padding-bottom:86px!important}#grsLiveChat{bottom:18px!important}#sfxToggle{bottom:18px!important}body.edit-on #sfxToggle{bottom:132px!important}#grsCategories{padding:24px 0 4px}.grs-cat-head{display:flex;align-items:end;justify-content:space-between;gap:12px}.grs-cat-head h2{margin:0;font-family:Georgia,serif;font-size:clamp(28px,5vw,42px);color:#0d1d42}.grs-cat-head h2 span{color:#b78a2e}.grs-cat-head small{color:#7a8499;font-weight:700}.grs-cat-row{display:flex;gap:12px;overflow-x:auto;padding:16px 2px 18px;scrollbar-width:none}.grs-cat-row::-webkit-scrollbar{display:none}.grs-cat-tile{flex:0 0 116px;text-align:left;border:1px solid #d9bd7a;border-radius:18px;padding:13px;background:linear-gradient(145deg,#050d22,#0a1d42 58%,#102a63);color:#fff;box-shadow:0 12px 26px rgba(7,22,61,.18);cursor:pointer;font:inherit}.grs-cat-tile:nth-child(even){background:linear-gradient(145deg,#050d22,#0a1d42 58%,#102a63);color:#fff}.grs-cat-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#f0d48a,#c9a24b);font-size:19px;margin-bottom:10px}.grs-cat-tile b{display:block;font-size:17px}.grs-cat-tile small{display:block;margin-top:4px;color:#e8c66a;font-weight:700}.grs-cat-tile:nth-child(even) small{color:#e8c66a}body.night .grs-cat-head h2{color:#fff}</style></body></html>
