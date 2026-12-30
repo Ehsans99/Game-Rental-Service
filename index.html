@@ -432,6 +432,7 @@ footer h2{font-size:clamp(26px,4vw,38px)}
 .row b{color:var(--text)}
 .book-row-btn{background:var(--blue);color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none}
 .book-row-btn:hover{background:#2563eb}
+.book-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.wa-btn{background:#16a34a!important}.contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.contact-btns .btn{text-align:center}@media(max-width:560px){.contact-btns{grid-template-columns:1fr}}
 .small{font-size:13px;color:var(--mute);line-height:1.6;margin:10px 0 16px}
 
 /* Game Editor Modal (Add / Edit Game) */
@@ -661,6 +662,41 @@ body.edit-on .form-input:focus,body.edit-on .form-select:focus{border-color:#38b
 body.edit-on #toast{background:linear-gradient(120deg,#1d4ed8,#38bdf8);color:#fff;border-radius:999px;box-shadow:0 12px 34px rgba(56,189,248,.45)}
 body.edit-on #secretFooter{outline:1.5px dashed rgba(96,165,250,.8);outline-offset:6px;border-radius:8px;cursor:text;user-select:text}
 body.edit-on #secretFooter:focus{outline:2px solid #38bdf8;background:rgba(59,130,246,.12)}
+
+/* Payment & FAQ */
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.pay-card,.faq-item{background:rgba(13,29,51,.72);border:1px solid rgba(59,130,246,.28);border-radius:16px;padding:18px}
+.pay-card h3{margin:0 0 8px;color:#6db3ff}.pay-num{font-size:24px;font-weight:800;letter-spacing:.5px}.pay-type{color:#a9bdd6;font-size:13px;margin:4px 0 12px}
+.copy-btn{background:#2563eb;color:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer}
+.faq-list{display:grid;gap:12px}.faq-item summary{cursor:pointer;font-weight:800;font-size:17px}.faq-item p{color:#c7d7ea;line-height:1.65;margin:12px 0 0}
+.faq-alert{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);color:#fde68a;border-radius:14px;padding:14px 16px;font-weight:700}
+
+/* Cart / Buy Now */
+.cart-fab{position:fixed;top:14px;right:14px;z-index:90;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;border:0;border-radius:99px;padding:11px 16px;font-weight:800;box-shadow:0 10px 30px rgba(37,99,235,.4);cursor:pointer}
+.buy-box{margin-top:16px}.buy-price{color:#38bdf8;font-size:30px;font-weight:900;margin:8px 0}.buy-label{display:block;color:#a9bdd6;font-size:12px;font-weight:700;margin:13px 0 6px}.buy-select{width:100%;padding:13px;border-radius:11px;background:#07111f;color:#fff;border:1px solid #23445f;font-size:15px}
+.slot-status{color:#4ade80;font-size:13px;font-weight:700;margin:12px 0}.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.buy-btn{border:0;border-radius:11px;padding:14px;font-weight:900;cursor:pointer;font-size:15px}.add-cart{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff}.buy-now{background:#fff;color:#111}.wide-btn{width:100%;margin-top:10px;color:#fff}.wish-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.wish-btn{background:#0b2239;color:#dbeafe;border:1px solid #1e3a5f;border-radius:11px;padding:12px;font-weight:800;cursor:pointer}
+.cart-drawer{position:fixed;inset:0;z-index:120;background:rgba(2,6,17,.72);display:none;align-items:flex-end;justify-content:center}.cart-drawer.open{display:flex}.cart-sheet{width:100%;max-width:640px;max-height:92dvh;overflow:auto;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid #3b82f666;border-radius:22px 22px 0 0;padding:22px}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.cart-item small{color:#a9bdd6;display:block;line-height:1.5}.remove-btn{background:none;border:0;color:#fca5a5;font-weight:800;cursor:pointer}.cart-total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:16px 0}.pay-note{background:rgba(13,29,51,.8);border:1px solid #1e3a5f;border-radius:14px;padding:14px;line-height:1.65;color:#c7d7ea}
+
+/* Purple Neon + Modern Blue Glass */
+:root{--bg:#070a18;--panel:#0d1530;--panel2:#111c3d;--panel3:#172653;--blue:#7c3aed;--blue2:#38bdf8;--accent:#38bdf8;--line:#26356b}
+body{background:radial-gradient(circle at 15% 0%,rgba(124,58,237,.28),transparent 34%),radial-gradient(circle at 90% 12%,rgba(37,99,235,.24),transparent 36%),#070a18!important}
+.btn.hot,.cart-fab,.add-cart{background:linear-gradient(90deg,#7c3aed,#2563eb)!important;color:#fff!important;box-shadow:0 12px 32px rgba(124,58,237,.38)}
+.card{background:linear-gradient(160deg,rgba(17,28,61,.96),rgba(10,16,38,.96))!important;border:1px solid rgba(96,165,250,.24)!important;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.card:hover{border-color:rgba(167,139,250,.65)!important;box-shadow:0 18px 42px rgba(124,58,237,.28)}
+.sheet,.cart-sheet{background:linear-gradient(160deg,#101a3d,#0a1028)!important;border-color:rgba(139,92,246,.5)!important}
+.blue-text{background:linear-gradient(90deg,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fbtn.on{background:linear-gradient(90deg,#7c3aed,#2563eb)!important;color:#fff!important}
+.pay-card,.faq-item{background:linear-gradient(160deg,rgba(17,28,61,.96),rgba(10,16,38,.96))!important;border-color:rgba(96,165,250,.24)!important}
+
+/* Premium polish */
+.hero h1{letter-spacing:-.04em;text-shadow:0 18px 60px rgba(124,58,237,.35)}
+.badge,.chip{backdrop-filter:blur(14px);border-color:rgba(167,139,250,.38)!important}
+.card{border-radius:18px!important;overflow:hidden}
+.card img{transition:transform .35s ease}.card:hover img{transform:scale(1.035)}
+.price,.buy-price{color:#fbbf24!important}
+.btn,.buy-btn,.wish-btn{border-radius:13px!important}
+section h2{letter-spacing:-.03em}
+.pay-num{color:#fbbf24!important}
 </style>
 </head>
 <body class="">
@@ -708,7 +744,8 @@ body.edit-on #secretFooter:focus{outline:2px solid #38bdf8;background:rgba(59,13
       <p class="sub">Play the newest blockbusters without paying full price. Pick a slot, pick your days, start downloading.</p>
       <div class="cta">
         <a class="btn hot" href="#games">Browse latest games</a>
-        <a class="btn" href="https://www.facebook.com/GameRentalService.grs.bd" target="_blank" rel="noopener">Inbox to book a slot</a>
+        <a class="btn" href="https://m.me/GameRentalService.grs.bd" target="_blank" rel="noopener">Messenger</a>
+        <a class="btn wa-btn" href="https://wa.me/8801327250281?text=Hi%2C%20I%20want%20to%20rent%20a%20game.%20Please%20guide%20me%20with%20the%20booking!" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div class="stats">
         <span class="stat"><b id="heroLatestCount">12</b> featured titles</span>
@@ -770,15 +807,36 @@ body.edit-on #secretFooter:focus{outline:2px solid #38bdf8;background:rgba(59,13
   <div class="subs" id="subgrid"></div>
   <div class="note">📌 We provide 1 or 2 extra days for download (depends on the game). The additional 200 BDT charge on listed new releases applies only to the first month and is not added from the second month onward. Slots are limited, so inbox early.</div>
 </div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Payment &amp; <span class="blue-text">FAQ</span></h2>
+  <p class="lead">Rent a game in a few simple steps.</p>
+  <div class="faq-alert">Please message us and confirm availability before making payment.</div>
+  <div class="pay-grid">
+    <div class="pay-card"><h3>bKash</h3><div class="pay-num">01935320999</div><div class="pay-type">Personal · Send Money</div><button class="copy-btn" onclick="copyPayNumber(this,'01935320999')">Copy number</button></div>
+    <div class="pay-card"><h3>Nagad</h3><div class="pay-num">01935320999</div><div class="pay-type">Personal · Send Money</div><button class="copy-btn" onclick="copyPayNumber(this,'01935320999')">Copy number</button></div>
+  </div>
+  <p class="small" style="margin:12px 0"><b>Bank transfer:</b> Available. Message us on Messenger or WhatsApp for bank details.</p><div class="faq-list">
+    <details class="faq-item" open><summary>How do I rent a game?</summary><p>Select your game on the website and message us on Messenger or WhatsApp. After payment, send us your transaction ID or the last 3 digits of your payment number.</p></details>
+    <details class="faq-item"><summary>How will I receive the account?</summary><p>We provide account access by <b>QR code login only</b> within <b>5–10 minutes</b> after payment is received. We do not provide the account password or email. Full instructions will be given on Messenger.</p></details>
+    <details class="faq-item"><summary>What's the difference between Primary &amp; Secondary accounts?</summary><p><b>Primary Account:</b> You can download games from the PlayStation Library and play them using your own PSN account. Your trophies and achievements will be earned on your main PlayStation account.</p><p><b>Secondary Account:</b> You can download and play games only through the provided PSN account. Your trophies and achievements will be earned on the provided rental account.</p><p>Apart from this difference, both options offer the same core gaming experience. Choose the option that suits you best and enjoy gaming!</p></details>
+    <details class="faq-item"><summary>When does my rental time start?</summary><p>Your rental time starts when the account is logged in for you. A 7-day rental includes <b>7 days + 1 extra day for download</b>.</p></details>
+    <details class="faq-item"><summary>What is your refund policy?</summary><p><b>No refund after payment is received.</b></p></details>
+    <details class="faq-item"><summary>Do you provide support?</summary><p>We provide <b>24-hour support</b> on Messenger and WhatsApp. Message us if you need any help.</p></details>
+  </div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
   <h2>Ready to <span class="blue-text">ignite</span> your next game?</h2>
   <p>Message the page, tell us the game and the slot, and we’ll get you set up.</p>
-  <a class="btn hot" href="https://www.facebook.com/GameRentalService.grs.bd" target="_blank" rel="noopener">Inbox now to book your slot</a>
+  <div class="contact-btns" style="max-width:560px;margin:18px auto 0"><a class="btn hot" href="https://m.me/GameRentalService.grs.bd" target="_blank" rel="noopener">💬 Messenger</a><a class="btn hot wa-btn" href="https://wa.me/8801327250281?text=Hi%2C%20I%20want%20to%20rent%20a%20game.%20Please%20guide%20me%20with%20the%20booking!" target="_blank" rel="noopener">WhatsApp</a></div>
   <!-- Secret Trigger #2: Triple-click this footer note to open Admin password prompt -->
   <p class="small" id="secretFooter" style="margin-top:28px;user-select:none">© 2026 GRS BD · Game Rental Service. Game artwork belongs to its respective publishers.</p>
 </div></footer>
+
+<button class="cart-fab" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+<div class="cart-drawer" id="cartDrawer"><div class="cart-sheet" id="cartSheet"></div></div>
 
 <!-- Game Details Modal -->
 <div id="modal" role="dialog" aria-modal="true" aria-label="Game pricing" class=""><div class="sheet" id="sheet"></div></div>
@@ -1001,13 +1059,14 @@ const ADMIN_PASSWORD = "EhsanGrS99@#*";
 
 const FB = "https://www.facebook.com/GameRentalService.grs.bd";
 const escHtml = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const messengerLink = (game, slot, days, price) => {
+const bookingMessage = (game, slot, days, price) => {
   const hasPrice = price !== undefined && price !== null && price !== "" && price !== "Inbox" && price !== "Ask";
-  const msg = hasPrice
+  return hasPrice
     ? `Hi, I want to rent "${game}" (${slot} - ${days} Days for ${price} BDT). Please guide me with the booking!`
     : `Hi, I want to rent "${game}" (${slot} - ${days} Days). Please let me know the price and availability!`;
-  return `https://m.me/GameRentalService.grs.bd?text=${encodeURIComponent(msg)}`;
 };
+const messengerLink = (game, slot, days, price) => `https://m.me/GameRentalService.grs.bd?text=${encodeURIComponent(bookingMessage(game, slot, days, price))}`;
+const whatsappLink = (game, slot, days, price) => `https://wa.me/8801327250281?text=${encodeURIComponent(bookingMessage(game, slot, days, price))}`;
 
 /* Persisted / Default Images */
 /*__IMG_START__*/
@@ -11121,6 +11180,12 @@ const sortGames = (list, key) => MANUAL[key] ? list.slice() : list.map((g,i)=>[g
   if (!!b[0].pin !== !!a[0].pin) return b[0].pin ? 1 : -1;
   return da < db ? 1 : da > db ? -1 : a[1]-b[1];
 }).map(x=>x[0]);
+
+function copyPayNumber(btn, number) {
+  const done = () => { const old = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = old, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(number).then(done).catch(done);
+  else done();
+}
 const fmt = n => typeof n === "number" ? n.toLocaleString("en-US") : n;
 /* Additional 200 BDT: only during the first month after release (pre-booking included). */
 const extra200 = g => {
@@ -11629,44 +11694,50 @@ document.getElementById("q").oninput = e => {
 
 /* Unified Game Modal (Works for both Latest Drops & Full Collection) */
 const M = document.getElementById("modal"), S = document.getElementById("sheet");
+let CART = [];
+try { CART = JSON.parse(localStorage.getItem("grs_cart") || "[]"); } catch(e) { CART = []; }
+let WISH = [];
+try { WISH = JSON.parse(localStorage.getItem("grs_wishlist") || "[]"); } catch(e) { WISH = []; }
+let currentBuy = null;
+function saveCart(){ localStorage.setItem("grs_cart", JSON.stringify(CART)); updateCartCount(); }
+function updateCartCount(){ const el=document.getElementById("cartCount"); if(el) el.textContent=CART.length; }
+function cartTotal(items){ return items.reduce((sum,i)=>sum+(typeof i.price==="number"?i.price:0),0); }
+function orderMessage(items){
+  const lines=items.map((i,idx)=>`${idx+1}. ${i.game} — ${i.platform}, ${i.variant}, ${i.duration}${typeof i.price==="number" ? ` — ${fmt(i.price)} BDT` : " — price please"}`);
+  const total=cartTotal(items);
+  return `Hi, I want to order from GRS BD:\n${lines.join("\n")}${total?`\nTotal: ${fmt(total)} BDT`:""}\nPlease confirm availability before I make payment.`;
+}
+function openCheckout(items, title){
+  const total=cartTotal(items);
+  const msg=encodeURIComponent(orderMessage(items));
+  document.getElementById("cartSheet").innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${title}</h3><button class="x" onclick="closeCart()">✕</button></div>
+    ${items.length?items.map((i,idx)=>`<div class="cart-item"><div><b>${escHtml(i.game)}</b><small>${escHtml(i.platform)} · ${escHtml(i.variant)} · ${escHtml(i.duration)}</small></div><div style="text-align:right"><b>${typeof i.price==="number"?fmt(i.price)+" BDT":"Ask"}</b>${title==="Your Cart"?`<br><button class="remove-btn" onclick="removeCartItem(${idx})">Remove</button>`:""}</div></div>`).join(""):'<p class="small">Your cart is empty.</p>'}
+    ${items.length?`<div class="cart-total"><span>Total</span><span>${total?fmt(total)+" BDT":"Ask in inbox"}</span></div>
+    <div class="pay-note"><b>Please confirm availability before payment.</b><br>bKash (Personal / Send Money): <b>01935320999</b><br>Nagad (Personal / Send Money): <b>01935320999</b><br>After payment, send your transaction ID or last 3 digits.<br><b>Bank transfer:</b> Available. Message us on Messenger or WhatsApp for bank details.</div>
+    <div class="contact-btns"><a class="btn hot" href="https://m.me/GameRentalService.grs.bd?text=${msg}" target="_blank" rel="noopener">Order via Messenger</a><a class="btn hot wa-btn" href="https://wa.me/8801327250281?text=${msg}" target="_blank" rel="noopener">Order via WhatsApp</a></div>`:""}`;
+  document.getElementById("cartDrawer").classList.add("open");
+}
+function openCart(){ openCheckout(CART,"Your Cart"); }
+function closeCart(){ document.getElementById("cartDrawer").classList.remove("open"); }
+function removeCartItem(idx){ CART.splice(idx,1); saveCart(); openCart(); }
+document.getElementById("cartDrawer").addEventListener("click",e=>{ if(e.target.id==="cartDrawer") closeCart(); });
+updateCartCount();
+
 function openM(g, sectionKey = 'G') {
   const safeName = g.n.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-  const hasTables = g.sec && g.sec.length > 0;
-
   const ex = extra200(g);
-  const tbls = hasTables ? g.sec.map(s => `
-    <div class="tbl">
-      <h4>${escHtml(s.t)}</h4>
-      ${s.r.map(r => {
-        const daysNum = r[0].split(" ")[0];
-        const total = typeof r[1] === "number" ? r[1] + ex : r[1];
-        const mLink = messengerLink(g.n, s.t, daysNum, total);
-        const priceTxt = ex && typeof r[1] === "number" ? `${fmt(r[1])} + 200 charge = ${fmt(total)} BDT` : `${fmt(r[1])} BDT`;
-        return `<div class="row"><span>${escHtml(r[0])}</span><b>${priceTxt}</b><a class="book-row-btn" href="${mLink}" target="_blank" rel="noopener">Book →</a></div>`;
-      }).join("")}
-    </div>
-  `).join("") : `
-    <div class="tbl">
-      <h4>Select Rental Duration (Message for Price &amp; Slot)</h4>
-      ${D.map(d => {
-        const mLink = messengerLink(g.n, 'Standard', String(d), null);
-        return `<div class="row"><span>${d} Days Rental</span><b>Ask in Inbox</b><a class="book-row-btn" href="${mLink}" target="_blank" rel="noopener">Book ${d}d →</a></div>`;
-      }).join("")}
-    </div>
-  `;
-
+  const platforms = String(g.p || "PS5").split("/").map(x=>x.trim()).filter(Boolean);
+  const variants = g.sec && g.sec.length ? g.sec : [{t:"Standard", r:D.map(d=>[d+" Days", null])}];
+  const durations = [...new Set(variants.flatMap(v=>v.r.map(r=>r[0])))];
+  const variantLabel = t => t==="Primary" ? "Primary (Play on own profile)" : t==="Secondary" ? "Secondary (Play on rental account)" : t;
   S.innerHTML = `
     <div class="sh-top">
-      <div class="modal-img-wrap">
-        <img src="${IMG[g.n] || defaultImg}" alt="${escHtml(g.n)} cover">
-      </div>
+      <div class="modal-img-wrap"><img src="${IMG[g.n] || defaultImg}" alt="${escHtml(g.n)} cover"></div>
       <div>
+        <div style="color:#38bdf8;font-size:12px;font-weight:800">${escHtml(g.p)}${g.d ? " · "+escHtml(g.d) : ""}</div>
         <h3>${escHtml(g.n)}</h3>
-        <div class="chips">
-          <span class="chip">${escHtml(g.p)}</span>
-          ${g.d ? `<span class="chip">${escHtml(g.d)}</span>` : ""}
-          ${OUT.has(g.n) ? `<span class="chip" style="border-color:#ef4444;color:#fca5a5;">Rented Out</span>` : ""}
-        </div>
+        <div class="chips"><span class="chip">${escHtml(g.p)}</span>${g.d?`<span class="chip">${escHtml(g.d)}</span>`:""}${OUT.has(g.n)?`<span class="chip" style="border-color:#ef4444;color:#fca5a5;">Rented Out</span>`:""}</div>
         ${g.s && g.s.length ? `<p class="dlc" style="margin-top:6px;">Included: ${g.s.map(escHtml).join(" · ")}</p>` : ""}
         <div class="edit-only" style="margin-top:8px;gap:6px;">
           <button class="tbtn" style="padding:5px 10px;font-size:11px;" onclick="closeM(); openGameEditor('${safeName}', '${sectionKey}')">✏️ Edit Game</button>
@@ -11675,10 +11746,47 @@ function openM(g, sectionKey = 'G') {
       </div>
       <button class="x" aria-label="Close" id="cx">✕</button>
     </div>
-    ${ex ? `<div class="extra200">New release charge: +200 BDT in the first month only · No extra charge from the 2nd month</div>` : ""}<div class="cols">${tbls}</div>
+    ${ex ? `<div class="extra200">New release charge: +200 BDT in the first month only · No extra charge from the 2nd month</div>` : ""}
+    <div class="buy-box">
+      <div class="buy-price" id="buyPrice"></div>
+      <label class="buy-label">Platform</label>
+      <select class="buy-select" id="buyPlatform">${platforms.map(p=>`<option>${escHtml(p)}</option>`).join("")}</select>
+      <label class="buy-label">Duration</label>
+      <select class="buy-select" id="buyDuration">${durations.map(d=>`<option>${escHtml(d)}</option>`).join("")}</select>
+      <label class="buy-label">Variant (Slot)</label>
+      <select class="buy-select" id="buyVariant">${variants.map(v=>`<option value="${escHtml(v.t)}">${escHtml(variantLabel(v.t))}</option>`).join("")}</select>
+      <div class="slot-status">● Please confirm slot availability before payment</div>
+      <div class="buy-grid"><button class="buy-btn add-cart" id="addCartBtn">Add to Cart</button><button class="buy-btn buy-now" id="buyNowBtn">Buy Now</button></div>
+      <a class="buy-btn wide-btn wa-btn" id="waOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Check Stock &amp; Order via WhatsApp</a>
+      <a class="buy-btn wide-btn" id="msOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#2563eb">Order via Messenger</a>
+      <div class="wish-grid"><button class="wish-btn" id="wishBtn">${WISH.includes(g.n)?"♥ Wishlisted":"♡ Wishlist"}</button><a class="wish-btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/8801327250281?text=${encodeURIComponent("Hi, please alert me if the price drops for "+g.n)}">Price Drop Alert</a></div>
+      <a class="wish-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.n+" PS5 trailer")}">▶ Watch Trailer</a>
+    </div>
     <p class="small">${cleanNote(g) ? escHtml(cleanNote(g)) + "<br>" : ""}${g.unit ? "" : "📌 We provide 1 or 2 extra days for download (depends on the game)."}</p>
-    <a class="btn hot" href="${messengerLink(g.n, 'Primary', '7', typeof g.from === 'number' ? g.from + ex : g.from)}" target="_blank" rel="noopener" style="display:block;text-align:center;">💬 Inbox now to book your slot</a>
   `;
+  const updateBuy = () => {
+    const platform=document.getElementById("buyPlatform").value;
+    const duration=document.getElementById("buyDuration").value;
+    const variant=document.getElementById("buyVariant").value;
+    const sec=variants.find(v=>v.t===variant) || variants[0];
+    const row=sec.r.find(r=>r[0]===duration) || sec.r[0];
+    const base=row ? row[1] : null;
+    const price=typeof base==="number" ? base+ex : null;
+    currentBuy={game:g.n,platform,duration,variant,price};
+    document.getElementById("buyPrice").textContent=price!==null ? (ex?`${fmt(base)} + 200 charge = ${fmt(price)} BDT`:`${fmt(price)} BDT`) : "Ask in Inbox";
+    const days=duration.split(" ")[0];
+    document.getElementById("waOrderBtn").href=whatsappLink(g.n,variant,days,price);
+    document.getElementById("msOrderBtn").href=messengerLink(g.n,variant,days,price);
+  };
+  ["buyPlatform","buyDuration","buyVariant"].forEach(id=>document.getElementById(id).onchange=updateBuy);
+  updateBuy();
+  document.getElementById("addCartBtn").onclick=()=>{ CART.push({...currentBuy}); saveCart(); showToast("Added to cart ✓"); };
+  document.getElementById("buyNowBtn").onclick=()=>{ closeM(); openCheckout([{...currentBuy}],"Buy Now"); };
+  document.getElementById("wishBtn").onclick=e=>{
+    if(WISH.includes(g.n)){ WISH=WISH.filter(x=>x!==g.n); e.target.textContent="♡ Wishlist"; }
+    else { WISH.push(g.n); e.target.textContent="♥ Wishlisted"; }
+    localStorage.setItem("grs_wishlist",JSON.stringify(WISH));
+  };
   M.classList.add("open");
   SFX.play("open");
   document.getElementById("cx").onclick = closeM;
