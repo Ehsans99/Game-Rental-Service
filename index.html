@@ -961,8 +961,8 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
 <section id="psplus"><div class="wrap"><h2>PS Plus <span class="blue-text">Subscription</span></h2><p class="lead">Premium, Deluxe &amp; Extra memberships for PS5. Select kore booking korun.</p><div class="info-grid">
 <div class="info-card ps-premium"><h3>PlayStation Plus Premium</h3><div class="buy-price" id="psPremiumPrice">1,800 BDT</div><p>✓ Monthly Games &amp; Online Multiplayer<br>✓ Game Catalog, Classics &amp; Game Trials</p>
 <label class="buy-label">Platform</label><select class="buy-select"><option>PS5</option></select>
-<label class="buy-label">Duration</label><select class="buy-select" id="psPremiumDuration" onchange="updatePsPremium()"><option value="1">1 Month</option><option value="3">3 Months</option><option value="12">12 Months</option></select>
-<label class="buy-label">Variant (Slot)</label><select class="buy-select" id="psPremiumVariant" onchange="updatePsPremium()"><option value="Primary">Primary</option><option value="Secondary">Secondary</option></select>
+<label class="buy-label">${g.n==="Grand Theft Auto VI"?"Slot / Duration":"Duration"}</label><select class="buy-select" id="psPremiumDuration" onchange="updatePsPremium()"><option value="1">1 Month</option><option value="3">3 Months</option><option value="12">12 Months</option></select>
+<label class="buy-label">${g.n==="Grand Theft Auto VI"?"Permanent / Rent":"Variant (Slot)"}</label><select class="buy-select" id="psPremiumVariant" onchange="updatePsPremium()"><option value="Primary">Primary</option><option value="Secondary">Secondary</option></select>
 <div class="buy-grid"><button class="buy-btn add-cart" onclick="addPsPremiumToCart()">Add to Cart</button><button class="buy-btn buy-now" onclick="buyPsPremiumNow()">Buy Now</button></div>
 <a class="btn hot messenger-btn wide-btn" href="https://m.me/GameRentalService.grs.bd" target="_blank" rel="noopener">Messenger Order</a><a class="btn hot wa-btn wide-btn" id="psPremiumWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp Order</a></div>
 <div class="info-card ps-premium"><h3>PlayStation Plus Deluxe</h3><div class="buy-price" id="psPlusPrice">1,600 BDT</div><p>✓ Monthly Games &amp; Online Multiplayer<br>✓ Game Catalog + Classics<br>✓ Classics Catalogue &amp; Game Trials</p>
@@ -2019,31 +2019,34 @@ let G = [
   "hot": "Lifetime",
   "sec": [
    {
-    "t": "Ultimate Edition",
+    "t": "Permanent · Ultimate Edition",
     "r": [
      [
       "Primary slot",
-      "7,500"
+      7500
      ],
      [
       "Secondary slot",
-      "6,500"
+      6500
      ]
     ]
    },
    {
-    "t": "Standard Edition",
+    "t": "Permanent · Standard Edition",
     "r": [
      [
       "Primary slot",
-      "6,500"
+      6500
      ],
      [
       "Secondary slot",
-      "5,500"
+      5500
      ]
     ]
    }
+   ,
+   {"t":"Rent · Ultimate Primary","r":[["7 Days",1500],["14 Days",2000],["21 Days",2500],["28 Days",3000]]},
+   {"t":"Rent · Ultimate Secondary","r":[["7 Days",1300],["14 Days",1800],["21 Days",2300],["28 Days",2800]]}
   ],
   "note": "US region account. Lifetime, permanent, digital access. Secure and reliable service, fast activation, full customer support. Limited slots available.",
   "rd": "2026-11-19",
@@ -11458,7 +11461,7 @@ function renderMainGrid() {
         ${buildAdminCardBar(g.n, 'G')}
       </div>
       <div class="meta">
-        <h3>${escHtml(g.n)}</h3>
+        <h3>${escHtml(g.n)}${g.n==="Grand Theft Auto VI"?" — Ultimate Edition":""}</h3>
         <div class="chips">
           <span class="chip">${escHtml(g.p)}</span>
           ${g.hot ? `<span class="chip hot">${escHtml(g.hot)}</span>` : ""}
@@ -11948,7 +11951,7 @@ function openM(g, sectionKey = 'G') {
   const ex = extra200(g);
   const platforms = String(g.p || "PS5").split("/").map(x=>x.trim()).filter(Boolean);
   const variants = g.sec && g.sec.length ? g.sec : [{t:"Standard", r:D.map(d=>[d+" Days", null])}];
-  const durations = [...new Set(variants.flatMap(v=>v.r.map(r=>r[0])))];
+  const durations = variants[0].r.map(r=>r[0]);
   const variantLabel = t => t==="Primary" ? "Primary" : t==="Secondary" ? "Secondary" : t;
   S.innerHTML = `
     <div class="sh-top">
@@ -11973,7 +11976,7 @@ function openM(g, sectionKey = 'G') {
       <label class="buy-label">Duration</label>
       <select class="buy-select" id="buyDuration">${durations.map(d=>`<option>${escHtml(d)}</option>`).join("")}</select>
       <label class="buy-label">Variant (Slot)</label>
-      <select class="buy-select" id="buyVariant">${variants.map(v=>`<option value="${escHtml(v.t)}">${escHtml(variantLabel(v.t))}</option>`).join("")}</select>
+      <select class="buy-select" id="buyVariant">${variants.map(v=>`<option value="${escHtml(v.t)}">${escHtml(variantLabel(v.t))}</option>`).join("")}</select>${g.n==="Grand Theft Auto VI"?`<div style="background:#fff;border:1px solid #e5d3a3;border-radius:14px;padding:12px;margin-top:12px;line-height:1.7;color:#10233f"><b>Permanent Price List</b><br>Ultimate Primary 7,500 · Secondary 6,500 BDT<br>Standard Primary 6,500 · Secondary 5,500 BDT<br><b>Ultimate Rent</b><br>Primary 7d 1,500 · 14d 2,000 · 21d 2,500 · 28d 3,000<br>Secondary 7d 1,300 · 14d 1,800 · 21d 2,300 · 28d 2,800 BDT</div>`:""}
       <div class="slot-status">${slotCount(g.n)===0?"● Booked":slotCount(g.n)===1?"● 1 slot available":`● ${slotCount(g.n)} slots available`}</div>
       <div class="buy-grid"><button class="buy-btn add-cart" id="addCartBtn">Add to Cart</button><button class="buy-btn buy-now" id="buyNowBtn">Buy Now</button></div>
       <a class="buy-btn wide-btn wa-btn" id="waOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">WhatsApp Order</a>
@@ -12000,7 +12003,7 @@ function openM(g, sectionKey = 'G') {
     document.getElementById("addCartBtn").disabled=booked; document.getElementById("buyNowBtn").disabled=booked;
     document.getElementById("addCartBtn").textContent=booked?"Booked":"Add to Cart"; document.getElementById("buyNowBtn").textContent=booked?"Booked":"Buy Now";
   };
-  ["buyPlatform","buyDuration","buyVariant"].forEach(id=>document.getElementById(id).onchange=updateBuy);
+  ["buyPlatform","buyDuration"].forEach(id=>document.getElementById(id).onchange=updateBuy);document.getElementById("buyVariant").onchange=()=>{const v=variants.find(x=>x.t===document.getElementById("buyVariant").value)||variants[0];document.getElementById("buyDuration").innerHTML=v.r.map(r=>`<option>${escHtml(r[0])}</option>`).join("");updateBuy();};
   updateBuy();
   document.getElementById("addCartBtn").onclick=()=>{ CART.push({...currentBuy}); saveCart(); showToast("Added to cart ✓"); };
   document.getElementById("buyNowBtn").onclick=()=>{ closeM(); openCheckout([{...currentBuy}],"Buy Now"); };
@@ -12511,7 +12514,7 @@ updatePsPlus();updatePsExtra();updatePsPremium();renderGiftOptions();updateGift(
 (function(){
  function chips(){
   document.querySelectorAll('.buy-select').forEach(function(sel){
-   if(sel.dataset.chipped)return;sel.dataset.chipped='1';
+   var sig=Array.from(sel.options).map(function(o){return o.value}).join('|');if(sel.dataset.chipped===sig)return;sel.dataset.chipped=sig;var old=sel.nextElementSibling;if(old&&old.classList.contains('chip-row'))old.remove();
    var row=document.createElement('div');row.className='chip-row';
    Array.from(sel.options).forEach(function(opt){
     var b=document.createElement('button');b.type='button';b.className='chip-btn'+(opt.selected?' on':'');b.textContent=opt.textContent;
@@ -12547,4 +12550,4 @@ a[href*="wa.me/"],.wa-btn{background:#16a34a!important;background-image:none!imp
 .pay-grid .pay-card .copy-btn{background:#fff!important;font-weight:900!important}
 .pay-grid .pay-card:first-child .copy-btn{color:#e2136e!important}.pay-grid .pay-card:nth-child(2) .copy-btn{color:#ee4023!important}
 body.night .hero{background:radial-gradient(circle at 88% 8%,rgba(201,164,92,.35),transparent 34%),linear-gradient(145deg,#020817,#071633 55%,#123a7a)!important}
-</style><style id="grs-bank-card">.bank-card{margin:12px 0;padding:18px;border-radius:16px;background:linear-gradient(145deg,#071633,#123a7a);border:2px solid #c9a45c;text-align:center;color:#fff}.bank-card h3{color:#f0d48a!important;font-size:24px;margin:0 0 6px}.bank-card p{color:#fff!important;margin:0}</style><style id="grs-days-restore">a.qbtn{background:#fff!important;background-image:none!important;color:#123a7a!important;border:1px solid #cfd9e6!important}body.night a.qbtn{background:#0d2447!important;color:#fff!important;border-color:#c9a45c!important}body.night .hero{background:linear-gradient(145deg,#020817,#071633 55%,#123a7a)!important}body.night .lavaflow,body.night .glow{opacity:0!important}</style><style id="grs-gold-browse">.hero .cta a[href="#games"]{background:linear-gradient(90deg,#a9823f,#e8c87a)!important;background-image:linear-gradient(90deg,#a9823f,#e8c87a)!important;color:#071633!important;border:1px solid #f0d48a!important}</style><style id="grs-hero-chip">.hero .stat{background:rgba(18,58,122,.72)!important;border:1px solid #c9a45c!important;color:#fff!important;border-radius:999px!important}.hero .stat b{color:#f0d48a!important}</style><style id="grs-premium-order-btns">body .wa-btn,body .sheet a.wa-btn,body a[href*="wa.me/"].btn{background:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;background-image:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;color:#fff!important;border:1px solid #d9b56f!important;box-shadow:0 6px 18px rgba(18,140,126,.30)!important}body .messenger-btn,body #msOrderBtn,body a[href*="m.me/"].btn{background:linear-gradient(135deg,#006AFF,#7B2FFF 52%,#FF5280)!important;background-image:linear-gradient(135deg,#006AFF,#7B2FFF 52%,#FF5280)!important;color:#fff!important;border:1px solid #d9b56f!important;box-shadow:0 6px 18px rgba(123,47,255,.30)!important}body a.qbtn{background:#fff!important;background-image:none!important;color:#123a7a!important;border:1px solid #cfd9e6!important;box-shadow:none!important}</style><style id="grs-wa-dialog-fix">html body #waOrderBtn,html body a#waOrderBtn.wa-btn{background:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;background-image:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;color:#fff!important;border:1px solid #d9b56f!important}</style><style id="grs-admin-nav-fix">body.edit-on .bottom-nav{display:none!important}body.edit-on .save-toolbar{z-index:300!important;bottom:0!important}body.edit-on{padding-bottom:170px!important}body.edit-on .toolbar-btns{flex-wrap:wrap!important;overflow:visible!important}body.edit-on .toolbar-btns .tbtn{flex:1 1 30%!important;white-space:normal!important}</style><style id="grs-premium-admin-line">.bottom-nav{background:linear-gradient(100deg,#06162e,#0d2b52,#06162e)!important;border:1px solid #d9b56f!important;box-shadow:0 14px 34px rgba(6,22,46,.35),inset 0 1px 0 rgba(255,255,255,.18)!important}.bottom-nav a:first-child{background:linear-gradient(180deg,#e8cf8f,#c9a45c)!important;color:#10233f!important;border-radius:999px!important}body.edit-on .save-toolbar{background:linear-gradient(120deg,#06162e,#0d2b52)!important;border-top:1px solid #d9b56f!important;box-shadow:0 -16px 38px rgba(6,22,46,.4)!important}body.edit-on .tbtn,body.edit-on .banner-btn{border:1px solid rgba(217,181,111,.65)!important;box-shadow:0 8px 20px rgba(0,0,0,.22)!important}</style></body></html>
+</style><style id="grs-bank-card">.bank-card{margin:12px 0;padding:18px;border-radius:16px;background:linear-gradient(145deg,#071633,#123a7a);border:2px solid #c9a45c;text-align:center;color:#fff}.bank-card h3{color:#f0d48a!important;font-size:24px;margin:0 0 6px}.bank-card p{color:#fff!important;margin:0}</style><style id="grs-days-restore">a.qbtn{background:#fff!important;background-image:none!important;color:#123a7a!important;border:1px solid #cfd9e6!important}body.night a.qbtn{background:#0d2447!important;color:#fff!important;border-color:#c9a45c!important}body.night .hero{background:linear-gradient(145deg,#020817,#071633 55%,#123a7a)!important}body.night .lavaflow,body.night .glow{opacity:0!important}</style><style id="grs-gold-browse">.hero .cta a[href="#games"]{background:linear-gradient(90deg,#a9823f,#e8c87a)!important;background-image:linear-gradient(90deg,#a9823f,#e8c87a)!important;color:#071633!important;border:1px solid #f0d48a!important}</style><style id="grs-hero-chip">.hero .stat{background:rgba(18,58,122,.72)!important;border:1px solid #c9a45c!important;color:#fff!important;border-radius:999px!important}.hero .stat b{color:#f0d48a!important}</style><style id="grs-premium-order-btns">body .wa-btn,body .sheet a.wa-btn,body a[href*="wa.me/"].btn{background:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;background-image:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;color:#fff!important;border:1px solid #d9b56f!important;box-shadow:0 6px 18px rgba(18,140,126,.30)!important}body .messenger-btn,body #msOrderBtn,body a[href*="m.me/"].btn{background:linear-gradient(135deg,#006AFF,#7B2FFF 52%,#FF5280)!important;background-image:linear-gradient(135deg,#006AFF,#7B2FFF 52%,#FF5280)!important;color:#fff!important;border:1px solid #d9b56f!important;box-shadow:0 6px 18px rgba(123,47,255,.30)!important}body a.qbtn{background:#fff!important;background-image:none!important;color:#123a7a!important;border:1px solid #cfd9e6!important;box-shadow:none!important}</style><style id="grs-wa-dialog-fix">html body #waOrderBtn,html body a#waOrderBtn.wa-btn{background:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;background-image:linear-gradient(135deg,#075E54,#128C7E 55%,#25D366)!important;color:#fff!important;border:1px solid #d9b56f!important}</style><style id="grs-admin-nav-fix">body.edit-on .bottom-nav{display:none!important}body.edit-on .save-toolbar{z-index:300!important;bottom:0!important}body.edit-on{padding-bottom:170px!important}body.edit-on .toolbar-btns{flex-wrap:wrap!important;overflow:visible!important}body.edit-on .toolbar-btns .tbtn{flex:1 1 30%!important;white-space:normal!important}</style><style id="grs-premium-admin-line">.bottom-nav{background:linear-gradient(100deg,#06162e,#0d2b52,#06162e)!important;border:1px solid #d9b56f!important;box-shadow:0 14px 34px rgba(6,22,46,.35),inset 0 1px 0 rgba(255,255,255,.18)!important}.bottom-nav a:first-child{background:linear-gradient(180deg,#e8cf8f,#c9a45c)!important;color:#10233f!important;border-radius:999px!important}body.edit-on .save-toolbar{background:linear-gradient(120deg,#06162e,#0d2b52)!important;border-top:1px solid #d9b56f!important;box-shadow:0 -16px 38px rgba(6,22,46,.4)!important}body.edit-on .tbtn,body.edit-on .banner-btn{border:1px solid rgba(217,181,111,.65)!important;box-shadow:0 8px 20px rgba(0,0,0,.22)!important}</style><style id="grs-home-gold-fix">html body nav.bottom-nav a[href="#top"]{background:linear-gradient(180deg,#e8cf8f,#c9a45c)!important;color:#10233f!important;border-radius:999px!important}</style></body></html>
