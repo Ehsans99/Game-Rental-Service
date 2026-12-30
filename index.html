@@ -961,8 +961,8 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
 <section id="psplus"><div class="wrap"><h2>PS Plus <span class="blue-text">Subscription</span></h2><p class="lead">Premium, Deluxe &amp; Extra memberships for PS5. Select kore booking korun.</p><div class="info-grid">
 <div class="info-card ps-premium"><h3>PlayStation Plus Premium</h3><div class="buy-price" id="psPremiumPrice">1,800 BDT</div><p>✓ Monthly Games &amp; Online Multiplayer<br>✓ Game Catalog, Classics &amp; Game Trials</p>
 <label class="buy-label">Platform</label><select class="buy-select"><option>PS5</option></select>
-<label class="buy-label">${g.n==="Grand Theft Auto VI"?"Slot / Duration":"Duration"}</label><select class="buy-select" id="psPremiumDuration" onchange="updatePsPremium()"><option value="1">1 Month</option><option value="3">3 Months</option><option value="12">12 Months</option></select>
-<label class="buy-label">${g.n==="Grand Theft Auto VI"?"Permanent / Rent":"Variant (Slot)"}</label><select class="buy-select" id="psPremiumVariant" onchange="updatePsPremium()"><option value="Primary">Primary</option><option value="Secondary">Secondary</option></select>
+<label class="buy-label">Duration</label><select class="buy-select" id="psPremiumDuration" onchange="updatePsPremium()"><option value="1">1 Month</option><option value="3">3 Months</option><option value="12">12 Months</option></select>
+<label class="buy-label">Variant (Slot)</label><select class="buy-select" id="psPremiumVariant" onchange="updatePsPremium()"><option value="Primary">Primary</option><option value="Secondary">Secondary</option></select>
 <div class="buy-grid"><button class="buy-btn add-cart" onclick="addPsPremiumToCart()">Add to Cart</button><button class="buy-btn buy-now" onclick="buyPsPremiumNow()">Buy Now</button></div>
 <a class="btn hot messenger-btn wide-btn" href="https://m.me/GameRentalService.grs.bd" target="_blank" rel="noopener">Messenger Order</a><a class="btn hot wa-btn wide-btn" id="psPremiumWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp Order</a></div>
 <div class="info-card ps-premium"><h3>PlayStation Plus Deluxe</h3><div class="buy-price" id="psPlusPrice">1,600 BDT</div><p>✓ Monthly Games &amp; Online Multiplayer<br>✓ Game Catalog + Classics<br>✓ Classics Catalogue &amp; Game Trials</p>
@@ -11958,7 +11958,7 @@ function openM(g, sectionKey = 'G') {
       <div class="modal-img-wrap"><img src="${IMG[g.n] || defaultImg}" alt="${escHtml(g.n)} cover"></div>
       <div>
         <div style="color:#38bdf8;font-size:12px;font-weight:800">${escHtml(g.p)}${g.d ? " · "+escHtml(g.d) : ""}</div>
-        <h3>${escHtml(g.n)}</h3>
+        <h3>${escHtml(g.n)}${g.n==="Grand Theft Auto VI"?" — Ultimate Edition":""}</h3>
         <div class="chips"><span class="chip">${escHtml(g.p)}</span>${g.d?`<span class="chip">${escHtml(g.d)}</span>`:""}${OUT.has(g.n)?`<span class="chip" style="border-color:#ef4444;color:#fca5a5;">Rented Out</span>`:""}</div>
         ${g.s && g.s.length ? `<p class="dlc" style="margin-top:6px;">Included: ${g.s.map(escHtml).join(" · ")}</p>` : ""}
         <div class="edit-only" style="margin-top:8px;gap:6px;">
@@ -11973,9 +11973,9 @@ function openM(g, sectionKey = 'G') {
       <div class="buy-price" id="buyPrice"></div>
       <label class="buy-label">Platform</label>
       <select class="buy-select" id="buyPlatform">${platforms.map(p=>`<option>${escHtml(p)}</option>`).join("")}</select>
-      <label class="buy-label">Duration</label>
+      <label class="buy-label">${g.n==="Grand Theft Auto VI"?"Slot / Duration":"Duration"}</label>
       <select class="buy-select" id="buyDuration">${durations.map(d=>`<option>${escHtml(d)}</option>`).join("")}</select>
-      <label class="buy-label">Variant (Slot)</label>
+      <label class="buy-label">${g.n==="Grand Theft Auto VI"?"Permanent / Rent":"Variant (Slot)"}</label>
       <select class="buy-select" id="buyVariant">${variants.map(v=>`<option value="${escHtml(v.t)}">${escHtml(variantLabel(v.t))}</option>`).join("")}</select>${g.n==="Grand Theft Auto VI"?`<div style="background:#fff;border:1px solid #e5d3a3;border-radius:14px;padding:12px;margin-top:12px;line-height:1.7;color:#10233f"><b>Permanent Price List</b><br>Ultimate Primary 7,500 · Secondary 6,500 BDT<br>Standard Primary 6,500 · Secondary 5,500 BDT<br><b>Ultimate Rent</b><br>Primary 7d 1,500 · 14d 2,000 · 21d 2,500 · 28d 3,000<br>Secondary 7d 1,300 · 14d 1,800 · 21d 2,300 · 28d 2,800 BDT</div>`:""}
       <div class="slot-status">${slotCount(g.n)===0?"● Booked":slotCount(g.n)===1?"● 1 slot available":`● ${slotCount(g.n)} slots available`}</div>
       <div class="buy-grid"><button class="buy-btn add-cart" id="addCartBtn">Add to Cart</button><button class="buy-btn buy-now" id="buyNowBtn">Buy Now</button></div>
