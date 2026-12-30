@@ -13130,7 +13130,7 @@ function buildAdminCardBar(gameName, sectionKey) {
 
 function renderMainGrid() {
   grid.innerHTML = "";
-  const heroCount=document.getElementById("heroLatestCount"); if(heroCount) heroCount.textContent = 178;
+  const heroCount=document.getElementById("heroLatestCount"); if(heroCount) heroCount.textContent = 208;
   const qv = (document.getElementById("q")?.value || "").trim().toLowerCase();
   sortGames(G, "G").filter(g => !qv || g.n.toLowerCase().includes(qv)).forEach((g) => {
     const c = document.createElement("div");
