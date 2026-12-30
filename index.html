@@ -1231,7 +1231,7 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
 
 <script>
 /* =========================================================
-   ADMIN SECURITY CONFIG (Change ADMIN_PASSWORD to your own password)
+   ADMIN SECURITY CONFIG (Coded password lock; plain password is not stored)
    Unlock by:
    1. Triple-clicking the top "PS4 · PS5 · Bangladesh" badge
    2. Triple-clicking the footer copyright note
@@ -1243,7 +1243,9 @@ let BUILD_ID = "1798570441936";
 /*__ORD_START__*/
 let MANUAL = {"G":false,"C":true};
 /*__ORD_END__*/
-const ADMIN_PASSWORD = "GRSehsaN9@#*";
+const ADMIN_PASSWORD_HASH = "4iPjFRo+gRcPYo0eLdVhSLtNqgxrkPOng7KTvM5evKc=";
+const ADMIN_PASSWORD_SALT = "1afUo2k0M3cTsr8xrSaBFg==";
+const ADMIN_PASSWORD_ITERATIONS = 310000;
 
 const FB = "https://www.facebook.com/GameRentalService.grs.bd";
 const escHtml = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -11306,10 +11308,19 @@ function openPinModal(){
 function closePinModal(){
   document.getElementById("pinModal").classList.remove("open");
 }
-function verifyPin(e){
+async function verifyPin(e){
   e.preventDefault();
   const val = document.getElementById("pinInput").value.trim();
-  if (val === ADMIN_PASSWORD) {
+  let ok = false;
+  try {
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", enc.encode(val), "PBKDF2", false, ["deriveBits"]);
+    const salt = Uint8Array.from(atob(ADMIN_PASSWORD_SALT), c => c.charCodeAt(0));
+    const bits = await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:ADMIN_PASSWORD_ITERATIONS,hash:"SHA-256"}, key, 256);
+    const hash = btoa(String.fromCharCode(...new Uint8Array(bits)));
+    ok = hash === ADMIN_PASSWORD_HASH;
+  } catch (_) { ok = false; }
+  if (ok) {
     setEdit(true);
     closePinModal();
     SFX.play("unlock");
