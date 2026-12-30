@@ -11108,10 +11108,17 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-/* Sort: pinned (GTA VI) first, then newest release -> oldest. Games with no date go to the top. */
+/* Latest Drops: 2027 new games January -> April serial, then older games newest -> oldest.
+   Full Collection: pinned first, then newest release -> oldest. */
 const sortGames = (list, key) => MANUAL[key] ? list.slice() : list.map((g,i)=>[g,i]).sort((a,b)=>{
-  if (!!b[0].pin !== !!a[0].pin) return b[0].pin ? 1 : -1;
   const da = a[0].rd || "9999-12-31", db = b[0].rd || "9999-12-31";
+  if (key === "G") {
+    const fa = da >= "2027-01-01", fb = db >= "2027-01-01";
+    if (fa !== fb) return fa ? -1 : 1;
+    if (fa && fb) return da < db ? -1 : da > db ? 1 : a[1]-b[1];
+    return da < db ? 1 : da > db ? -1 : a[1]-b[1];
+  }
+  if (!!b[0].pin !== !!a[0].pin) return b[0].pin ? 1 : -1;
   return da < db ? 1 : da > db ? -1 : a[1]-b[1];
 }).map(x=>x[0]);
 const fmt = n => typeof n === "number" ? n.toLocaleString("en-US") : n;
