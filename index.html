@@ -899,7 +899,7 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
         <a class="btn wa-btn" href="https://wa.me/8801327250281?text=Hi%2C%20I%20want%20to%20rent%20a%20game.%20Please%20guide%20me%20with%20the%20booking!" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div class="stats">
-        <span class="stat"><b>178</b> PS4 & PS5 games</span>
+        <span class="stat"><b id="heroLatestCount">178</b> PS4 & PS5 games</span>
         <span class="stat">Rentals from <b>300 BDT / 7 days</b></span>
         <span class="stat"><b>QR login</b> within 5–10 minutes</span>
       </div>
@@ -11435,7 +11435,7 @@ function buildAdminCardBar(gameName, sectionKey) {
 
 function renderMainGrid() {
   grid.innerHTML = "";
-  document.getElementById("heroLatestCount").textContent = G.length;
+  const heroCount=document.getElementById("heroLatestCount"); if(heroCount) heroCount.textContent = G.length + A.length;
   const qv = (document.getElementById("q")?.value || "").trim().toLowerCase();
   sortGames(G, "G").filter(g => !qv || g.n.toLowerCase().includes(qv)).forEach((g) => {
     const c = document.createElement("div");
