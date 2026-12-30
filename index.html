@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PREVIEW · GRS BD · Game Rental Service</title>
+<title>GRS BD · Game Rental Service</title>
 <meta name="description" content="Rent PS4 and PS5 games in Bangladesh with GRS BD. Browse the latest drops and full collection, check 7, 14, 21 and 28 day rental prices, and book in Messenger.">
 <meta name="theme-color" content="#080c14">
 <link rel="canonical" href="https://grsbd.store/">
@@ -710,8 +710,8 @@ body{padding-top:62px;padding-bottom:64px}.cart-fab{display:none!important}
 .submenu a{padding-left:22px!important;font-size:16px!important;color:#c7d7ea!important}
 .sub-card{background:linear-gradient(160deg,#2a1d05,#101a3d)!important;border:1px solid #f59e0b!important}.sub-card .price{color:#fbbf24!important}.sub-card .btn.hot{background:linear-gradient(90deg,#f59e0b,#fbbf24)!important;color:#111!important}
 .ps-essential{background:linear-gradient(160deg,#082f49,#101a3d)!important;border-color:#38bdf8!important}.ps-extra{background:linear-gradient(160deg,#2e1065,#101a3d)!important;border-color:#a78bfa!important}.ps-premium{background:linear-gradient(160deg,#2a1d05,#101a3d)!important;border-color:#f59e0b!important}
-.hero{background:radial-gradient(circle at 18% 18%,rgba(124,58,237,.55),transparent 34%),radial-gradient(circle at 86% 8%,rgba(14,165,233,.45),transparent 34%),linear-gradient(160deg,#0b0618,#07111f)!important;padding:54px 0 42px!important}.hero .stage{min-height:auto!important}.hero .layer.vol{display:none!important}.hero .layer.copy{position:relative!important;transform:none!important}
-.admin-only{display:none;width:100%;margin-top:8px}body.edit-on .admin-only{display:block}</style>
+.hero{background:radial-gradient(circle at 18% 18%,rgba(124,58,237,.55),transparent 34%),radial-gradient(circle at 86% 8%,rgba(14,165,233,.45),transparent 34%),linear-gradient(160deg,#0b0618,#07111f)!important;padding:54px 0 42px!important}.hero{min-height:auto!important}.hero .stage{height:auto!important;min-height:0!important;transform:none!important}.hero .layer.vol{display:none!important}.hero .layer.copy{position:relative!important;transform:none!important}
+.admin-only{display:none;width:100%;margin-top:8px}body.edit-on .admin-only{display:block}.top-search-btn{display:none}@media(max-width:560px){.top-search-btn{display:block;margin-left:auto}}</style>
 </head>
 <body class="">
 
@@ -731,7 +731,7 @@ body{padding-top:62px;padding-bottom:64px}.cart-fab{display:none!important}
   </div>
 </div>
 
-<div class="topbar"><button class="menu-btn" onclick="document.getElementById('sideMenu').classList.add('open')">☰</button><div class="top-logo">GRS <span>BD</span></div><input class="top-search" type="search" placeholder="Search games..." oninput="document.getElementById('q').value=this.value;document.getElementById('q').dispatchEvent(new Event('input'))"><button class="top-cart" onclick="openCart()">Cart (<span id="cartCountTop">0</span>)</button></div>
+<div class="topbar"><button class="menu-btn" onclick="document.getElementById('sideMenu').classList.add('open')">☰</button><div class="top-logo">GRS <span>BD</span></div><input class="top-search" type="search" placeholder="Search games..." oninput="document.getElementById('q').value=this.value;document.getElementById('q').dispatchEvent(new Event('input'))"><button class="menu-btn top-search-btn" aria-label="Search games" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('q').focus(),500)">🔍</button><button class="top-cart" onclick="openCart()">Cart (<span id="cartCountTop">0</span>)</button></div>
 <div class="side-menu" id="sideMenu" onclick="if(event.target===this)this.classList.remove('open')"><div class="side-panel"><button class="side-close" onclick="document.getElementById('sideMenu').classList.remove('open')">✕</button><div class="top-logo">GRS <span>BD</span></div>
 <a href="#top">Home</a><a href="#collection">Game Collection <span>▼</span></a><div class="submenu"><a href="#collection" onclick="menuFilter('PS5')">PlayStation 5</a><a href="#collection" onclick="menuFilter('PS4')">PlayStation 4</a><a href="#games">New Arrivals</a><a href="#collection" onclick="menuFilter('')">PS5 &amp; PS4 Games Collection</a></div><a href="#subs">Subscription <span>▼</span></a><div class="submenu"><a href="#subs">GRS BD Games Subscription</a><a href="#psplus">PS Plus Subscription</a></div><a href="#combo">Combo Deals</a><a href="#gift">Gift Card</a><a href="#procedure">Rental Procedure</a><a href="#faq">FAQ English</a><a href="#faq-bangla">FAQ Bangla</a><a href="#terms">Terms and Conditions</a><a href="#" onclick="openCart();return false" style="color:#38bdf8">Cart / Checkout</a></div></div>
 <nav class="bottom-nav"><a href="#top">⌂<br>Home</a><a href="#collection">🎮<br>Games</a><a href="#combo">▣<br>Combo</a><button onclick="openCart()">🛒<br>Cart</button><a href="#faq">?<br>FAQ</a></nav>
@@ -827,6 +827,12 @@ body{padding-top:62px;padding-bottom:64px}.cart-fab{display:none!important}
 </div></section>
 
 <section id="psplus"><div class="wrap"><h2>PS Plus <span class="blue-text">Subscription</span></h2><p class="lead">Extra, Premium &amp; Deluxe memberships for PS4 &amp; PS5. Deluxe price select kore booking korun.</p><div class="info-grid">
+<div class="info-card ps-premium"><h3>PlayStation Plus Premium</h3><div class="buy-price" id="psPremiumPrice">1,800 BDT</div><p>✓ Monthly Games &amp; Online Multiplayer<br>✓ Game Catalog, Classics &amp; Game Trials</p>
+<label class="buy-label">Platform</label><select class="buy-select"><option>PS5</option></select>
+<label class="buy-label">Duration</label><select class="buy-select" id="psPremiumDuration" onchange="updatePsPremium()"><option value="1">1 Month</option><option value="3">3 Months</option><option value="12">12 Months</option></select>
+<label class="buy-label">Variant (Slot)</label><select class="buy-select" id="psPremiumVariant" onchange="updatePsPremium()"><option value="Primary">Primary (Play on own profile)</option><option value="Secondary">Secondary (Play on rental account)</option></select>
+<div class="buy-grid"><button class="buy-btn add-cart" onclick="addPsPremiumToCart()">Add to Cart</button><button class="buy-btn buy-now" onclick="buyPsPremiumNow()">Buy Now</button></div>
+<a class="btn hot wa-btn wide-btn" id="psPremiumWhatsApp" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></div>
 <div class="info-card ps-premium"><h3>PlayStation Plus Deluxe</h3><div class="buy-price" id="psPlusPrice">1,600 BDT</div><p>✓ Monthly Games &amp; Online Multiplayer<br>✓ Game Catalog + Classics<br>✓ Classics Catalogue &amp; Game Trials</p>
 <label class="buy-label">Platform</label><select class="buy-select" id="psPlusPlatform"><option>PS5</option></select>
 <label class="buy-label">Duration</label><select class="buy-select" id="psPlusDuration" onchange="updatePsPlus()"><option value="1">1 Month</option><option value="3">3 Months</option><option value="12">12 Months</option></select>
