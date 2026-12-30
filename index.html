@@ -766,6 +766,30 @@ h1,h2,h3{color:#071426}.hero h1{color:#fff!important}.blue-text{color:#a8843d!im
 footer{background:#071426!important;color:#f7f0dd!important}footer h2,footer p{color:#f7f0dd!important}
 @media(max-width:640px){.top-logo{font-size:20px}.top-logo::after{font-size:6.5px;letter-spacing:.18em}}
 </style>
+
+<style id="grs-premium-final">
+.side-panel{background:linear-gradient(180deg,#ffffff,#fbf7ec)!important;padding:0 0 24px!important;border-right:1px solid #c9a45c!important}
+.side-panel .top-logo{background:radial-gradient(circle at 88% 0,#c9a45c66,transparent 38%),linear-gradient(135deg,#071426,#0d2447);color:#fff!important;padding:28px 24px 24px;margin-bottom:8px;font-size:34px}
+.side-panel .top-logo span{color:#f3d98b!important}.side-panel .top-logo::after{color:#d8e2f0}
+.side-close{position:relative;z-index:2;margin:14px 16px -44px 0;color:#f3d98b!important}
+.side-panel>a{color:#071426!important;font-family:Georgia,serif;font-size:23px!important;padding:16px 24px!important;border-bottom:1px solid #e5d9bd!important;justify-content:flex-start!important;gap:16px}
+.side-panel>a::before{color:#a8843d!important}
+.submenu a{color:#334155!important;padding:10px 24px 10px 68px!important;border-bottom:1px solid #eee3c8!important;font-weight:800}
+.sheet{background:linear-gradient(180deg,#ffffff,#fbf7ec)!important;border:1px solid #c9a45c!important;border-radius:28px!important}
+.extra200{background:#071426!important;color:#f3d98b!important;border:1px solid #c9a45c!important;border-radius:16px!important;padding:13px 15px!important;font-weight:900}
+.buy-price{background:linear-gradient(135deg,#071426,#0d2447);color:#f3d98b!important;border:1px solid #c9a45c;border-radius:20px;padding:18px;font-family:Georgia,serif;font-size:34px!important;text-align:center}
+.buy-label{color:#071426!important;letter-spacing:.18em;text-transform:uppercase;font-size:11px!important}
+.buy-select{display:none!important}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.chip-btn{border:1px solid #b9975b;background:#fff;color:#071426;border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer}
+.chip-btn.on{background:#071426;color:#f3d98b;box-shadow:0 8px 20px rgba(7,20,38,.22)}
+.add-cart{background:linear-gradient(90deg,#b9975b,#e4c47c)!important;color:#071426!important;border-radius:16px!important}
+.buy-now{background:#071426!important;color:#f3d98b!important;border-radius:16px!important}
+.wa-btn{background:#fff!important;color:#0f6b35!important;border:2px solid #1faa59!important;border-radius:16px!important}
+#msOrderBtn{background:#fff!important;color:#1d4ed8!important;border:2px solid #2563eb!important;border-radius:16px!important}
+.wish-grid{grid-template-columns:1fr!important}.wish-btn{background:transparent!important;color:#071426!important;border:0!important;font-weight:900;text-decoration:underline}
+.slot-status{color:#147a3e!important}
+</style>
 </head>
 <body class="">
 
@@ -905,7 +929,7 @@ footer{background:#071426!important;color:#f7f0dd!important}footer h2,footer p{c
 <label class="buy-label">Select Amount</label><select class="buy-select" id="giftAmount" onchange="updateGift()"><option value="10">$10 — 1,200 Tk</option><option value="25">$25 — 3,000 Tk</option><option value="50">$50 — 6,000 Tk</option><option value="100">$100 — 12,000 Tk</option></select>
 <div class="buy-grid"><button class="buy-btn add-cart" onclick="addGiftToCart()">Add to Cart</button><button class="buy-btn buy-now" onclick="buyGiftNow()">Buy Now</button></div>
 <button class="buy-btn admin-only" onclick="editGiftPrices()">✎ Edit Gift Card Prices</button>
-<a class="btn hot wa-btn wide-btn" id="giftWhatsApp" href="#" target="_blank" rel="noopener">Check Stock &amp; Order via WhatsApp</a></div></div></div></section>
+<a class="btn hot wa-btn wide-btn" id="giftWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp Order</a></div></div></div></section>
 <section id="procedure"><div class="wrap"><h2>Rental <span class="blue-text">Procedure</span></h2><div class="info-grid"><div class="info-card"><h3>1. Choose your game</h3><p>Select platform, duration and Primary or Secondary slot.</p></div><div class="info-card"><h3>2. Confirm availability</h3><p>Message us on Messenger or WhatsApp before payment.</p></div><div class="info-card"><h3>3. Make payment</h3><p>Pay by bKash, Nagad or bank transfer, then send your transaction ID or last 3 digits.</p></div><div class="info-card"><h3>4. QR login</h3><p>We log in by QR code only within 5–10 minutes after payment. No password or Gmail is shared.</p></div></div></div></section>
 <section id="faq"><div class="wrap">
   <h2>Payment &amp; <span class="blue-text">FAQ</span></h2>
@@ -11859,7 +11883,7 @@ function openCheckout(items, title){
     ${items.length?items.map((i,idx)=>`<div class="cart-item"><div><b>${escHtml(i.game)}</b><small>${escHtml(i.platform)} · ${escHtml(i.variant)} · ${escHtml(i.duration)}</small></div><div style="text-align:right"><b>${typeof i.price==="number"?fmt(i.price)+" BDT":"Ask"}</b>${title==="Your Cart"?`<br><button class="remove-btn" onclick="removeCartItem(${idx})">Remove</button>`:""}</div></div>`).join(""):'<p class="small">Your cart is empty.</p>'}
     ${items.length?`<div class="cart-total"><span>Total</span><span>${total?fmt(total)+" BDT":"Ask in inbox"}</span></div>
     <div class="pay-note"><b>Please confirm availability before payment.</b><br>bKash (Personal / Send Money): <b>01935320999</b><br>Nagad (Personal / Send Money): <b>01935320999</b><br>After payment, send your transaction ID or last 3 digits.<br><b>Bank transfer:</b> Available. Message us on Messenger or WhatsApp for bank details.</div>
-    <div class="contact-btns"><a class="btn hot" href="https://m.me/GameRentalService.grs.bd?text=${msg}" target="_blank" rel="noopener">Order via Messenger</a><a class="btn hot wa-btn" href="https://wa.me/8801327250281?text=${msg}" target="_blank" rel="noopener">Order via WhatsApp</a></div>`:""}`;
+    <div class="contact-btns"><a class="btn hot" href="https://m.me/GameRentalService.grs.bd?text=${msg}" target="_blank" rel="noopener">Messenger Order</a><a class="btn hot wa-btn" href="https://wa.me/8801327250281?text=${msg}" target="_blank" rel="noopener">Order via WhatsApp</a></div>`:""}`;
   document.getElementById("cartDrawer").classList.add("open");
 }
 function openCart(){ openCheckout(CART,"Your Cart"); }
@@ -11901,10 +11925,10 @@ function openM(g, sectionKey = 'G') {
       <select class="buy-select" id="buyVariant">${variants.map(v=>`<option value="${escHtml(v.t)}">${escHtml(variantLabel(v.t))}</option>`).join("")}</select>
       <div class="slot-status">${slotCount(g.n)===0?"● Booked":slotCount(g.n)===1?"● 1 slot available":`● ${slotCount(g.n)} slots available`}</div>
       <div class="buy-grid"><button class="buy-btn add-cart" id="addCartBtn">Add to Cart</button><button class="buy-btn buy-now" id="buyNowBtn">Buy Now</button></div>
-      <a class="buy-btn wide-btn wa-btn" id="waOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Check Stock &amp; Order via WhatsApp</a>
-      <a class="buy-btn wide-btn" id="msOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#2563eb">Order via Messenger</a>
-      <div class="wish-grid"><button class="wish-btn" id="wishBtn">${WISH.includes(g.n)?"♥ Wishlisted":"♡ Wishlist"}</button><a class="wish-btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/8801327250281?text=${encodeURIComponent("Hi, please alert me if the price drops for "+g.n)}">Price Drop Alert</a></div>
-      <a class="wish-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.n+" PS5 trailer")}">▶ Watch Trailer</a>
+      <a class="buy-btn wide-btn wa-btn" id="waOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">WhatsApp Order</a>
+      <a class="buy-btn wide-btn" id="msOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#2563eb">Messenger Order</a>
+      <div class="wish-grid"><button class="wish-btn" id="wishBtn">${WISH.includes(g.n)?"♥ Wishlisted":"♡ Wishlist"}</button></div>
+      
     </div>
     <p class="small">${cleanNote(g) ? escHtml(cleanNote(g)) + "<br>" : ""}${g.unit ? "" : "📌 We provide 1 or 2 extra days for download (depends on the game)."}</p>
   `;
@@ -12431,4 +12455,28 @@ updatePsPlus();updatePsExtra();updatePsPremium();renderGiftOptions();updateGift(
 </script>
 
 
+
+<script id="grs-premium-final-js">
+(function(){
+ function chips(){
+  document.querySelectorAll('#sheet .buy-select').forEach(function(sel){
+   if(sel.dataset.chipped)return;sel.dataset.chipped='1';
+   var row=document.createElement('div');row.className='chip-row';
+   Array.from(sel.options).forEach(function(opt){
+    var b=document.createElement('button');b.type='button';b.className='chip-btn'+(opt.selected?' on':'');b.textContent=opt.textContent;
+    b.onclick=function(){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));row.querySelectorAll('.chip-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on')};
+    row.appendChild(b);
+   });
+   sel.after(row);
+  });
+ }
+ function cleanMenu(){
+  document.querySelectorAll('.side-panel a').forEach(function(a){
+   a.childNodes.forEach(function(n){if(n.nodeType===3)n.textContent=n.textContent.replace(/^[^\w]+/,'').trim()});
+  });
+ }
+ new MutationObserver(chips).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('DOMContentLoaded',function(){chips();cleanMenu()});cleanMenu();
+})();
+</script>
 </body></html>
