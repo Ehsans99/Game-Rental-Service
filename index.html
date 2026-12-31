@@ -1240,7 +1240,7 @@ body.night .x{background:#c9a45c!important;color:#071633!important;border:2px so
    3. Pressing Ctrl + Shift + E
 ========================================================= */
 /*__BUILD_START__*/
-let BUILD_ID = "1798713144351";
+let BUILD_ID = "1798713159311";
 /*__BUILD_END__*/
 /*__ORD_START__*/
 let MANUAL = {"G":false,"C":true};
@@ -1483,11 +1483,11 @@ const rent = t => [{t:"Primary", r:D.map((d,i)=>[d+" Days",t.P[i]])},{t:"Seconda
 const NOTE1 = "The additional 200 BDT charge applies only to the first month. It will not be added from the second month onward.";
 
 /*__OUT_START__*/
-let OUT_LIST = [];
-let SLOT_COUNTS = {"The Blood of Dawnwalker":4};
+let OUT_LIST = ["The Blood of Dawnwalker"];
+let SLOT_COUNTS = {"The Blood of Dawnwalker":0};
 let GIFT_PRICES = {"10":1200,"25":3000,"50":6000,"100":12000};
 let REVIEW_COUNT = 57;
-let SLOT_RETURNS = {};
+let SLOT_RETURNS = {"The Blood of Dawnwalker":"2027-01-18"};
 /*__OUT_END__*/
 let OUT = new Set(OUT_LIST);
 const slotCount = name => { const r=SLOT_RETURNS[name]; if(r && new Date(r+'T23:59:59') < new Date()) return 2; return OUT.has(name) ? 0 : (Number.isInteger(SLOT_COUNTS[name]) ? SLOT_COUNTS[name] : 2); };
