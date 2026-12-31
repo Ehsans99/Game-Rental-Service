@@ -13997,7 +13997,7 @@ function openM(g, sectionKey = 'G') {
     document.getElementById("addCartBtn").disabled=booked; document.getElementById("buyNowBtn").disabled=booked;
     document.getElementById("addCartBtn").textContent=booked?"Booked":"Add to Cart"; document.getElementById("buyNowBtn").textContent=booked?"Booked":"Buy Now";
   };
-  ["buyPlatform","buyDuration"].forEach(id=>document.getElementById(id).onchange=updateBuy);document.getElementById("buyVariant").onchange=()=>{const v=variants.find(x=>x.t===document.getElementById("buyVariant").value)||variants[0];document.getElementById("buyDuration").innerHTML=v.r.map(r=>`<option>${escHtml(r[0])}</option>`).join("");updateBuy();};
+  ["buyPlatform","buyDuration"].forEach(id=>document.getElementById(id).onchange=updateBuy);document.getElementById("buyVariant").onchange=()=>{const d=document.getElementById("buyDuration").value;const v=variants.find(x=>x.t===document.getElementById("buyVariant").value)||variants[0];document.getElementById("buyDuration").innerHTML=v.r.map(r=>`<option>${escHtml(r[0])}</option>`).join("");if(v.r.some(r=>r[0]===d))document.getElementById("buyDuration").value=d;updateBuy();};
   updateBuy();
   document.getElementById("addCartBtn").onclick=()=>{ CART.push({...currentBuy}); saveCart(); showToast("Added to cart ✓"); };
   document.getElementById("buyNowBtn").onclick=()=>{ closeM(); openCheckout([{...currentBuy}],"Buy Now"); };
