@@ -2650,7 +2650,7 @@ let G = [
      ],
      [
       "28 Days",
-      1700
+      1600
      ]
     ]
    },
@@ -14575,7 +14575,7 @@ var nav=document.querySelector('.side-panel');if(nav&&!document.getElementById('
   function setPrices(g,p,sec){g.from=sec;g.sec=[{t:'Primary',r:[['7 Days',p],['14 Days',p+300],['21 Days',p+600],['28 Days',p+900]]},{t:'Secondary',r:[['7 Days',sec],['14 Days',sec+300],['21 Days',sec+600],['28 Days',sec+900]]}]}
   [...G,...C].forEach(function(g){
    if(!g.rd||g.rd.endsWith('-12-31')||g.n.includes('Grand Theft')||g.n.includes('Resident Evil'))return;
-   if((g.from||0)<600)return;
+   if((g.from||0)<500)return;
    var m=ageMonths(g.rd);
    if(m>=12)setPrices(g,400,300);
    else if(m>=6)setPrices(g,600,500);
