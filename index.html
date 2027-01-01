@@ -14656,7 +14656,7 @@ var nav=document.querySelector('.side-panel');if(nav&&!document.getElementById('
  function authHtml(){
   var create=mode==='create';
   return '<div class="grs-auth-sub">'+(create?'Create your GRS BD account':'Welcome back to GRS BD')+'</div>'+
-  '<button class="grs-auth-google" onclick="grsGoogle()">G&nbsp;&nbsp;Continue with Google</button><div class="grs-auth-or">or</div>'+
+  
   (create?'<label>Your name</label><input id="grsAuthName" autocomplete="name" placeholder="Your name">':'')+
   '<label>Email</label><input id="grsAuthEmail" type="email" autocomplete="email" placeholder="you@example.com">'+
   '<label>Password</label><input id="grsAuthPass" type="password" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="Password">'+
