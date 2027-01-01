@@ -14596,4 +14596,106 @@ var nav=document.querySelector('.side-panel');if(nav&&!document.getElementById('
  }catch(e){}
 })();
 </script>
-<style id="grs-card-compact">@media(max-width:640px){.card{padding:8px!important}.card img{max-height:230px!important;object-fit:cover!important}.card h3{font-size:16px!important;margin:8px 0!important}.card .chip{display:inline-flex!important;margin:2px!important;padding:4px 8px!important;font-size:11px!important}.premium-price-slot{padding:8px!important;margin:8px 0!important}.pps-price{font-size:20px!important}}</style></body></html>
+<style id="grs-card-compact">@media(max-width:640px){.card{padding:8px!important}.card img{max-height:230px!important;object-fit:cover!important}.card h3{font-size:16px!important;margin:8px 0!important}.card .chip{display:inline-flex!important;margin:2px!important;padding:4px 8px!important;font-size:11px!important}.premium-price-slot{padding:8px!important;margin:8px 0!important}.pps-price{font-size:20px!important}}</style><style id="grs-auth-style">
+#grsAuth{position:fixed;inset:0;z-index:300;background:rgba(2,6,17,.78);display:none;align-items:center;justify-content:center;padding:16px}
+#grsAuth.open{display:flex}
+.grs-auth-card{width:min(94vw,430px);max-height:92dvh;overflow:auto;background:radial-gradient(circle at 90% 0,rgba(201,164,92,.35),transparent 38%),linear-gradient(160deg,#0d2447,#050d1d);border:2px solid #c9a45c;border-radius:26px;padding:26px;color:#fff;box-shadow:0 24px 70px rgba(0,0,0,.5);position:relative}
+.grs-auth-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #c9a45c;background:#071426;color:#f3d98b;font-size:20px;cursor:pointer}
+.grs-auth-logo{font-family:Georgia,serif;font-size:34px;font-weight:900}.grs-auth-logo span{color:#f3d98b}
+.grs-auth-sub{color:#d8e2f0;margin:6px 0 20px;line-height:1.5}
+.grs-auth-google{width:100%;padding:15px;border:0;border-radius:15px;background:#fff;color:#071426;font-size:16px;font-weight:900;cursor:pointer}
+.grs-auth-or{text-align:center;color:#aab8cc;margin:16px 0}
+.grs-auth-card label{display:block;color:#f3d98b;font-weight:800;margin:14px 0 7px}
+.grs-auth-card input{width:100%;box-sizing:border-box;padding:15px;border-radius:14px;border:1px solid #c9a45c;background:#fff;color:#071426;font-size:16px}
+.grs-auth-main{width:100%;padding:16px;margin-top:20px;border:0;border-radius:15px;background:linear-gradient(135deg,#f3d98b,#c9a45c);color:#071426;font-size:17px;font-weight:950;cursor:pointer}
+.grs-auth-link{background:none;border:0;color:#f3d98b;font-weight:800;cursor:pointer;padding:8px 0}
+.grs-auth-msg{min-height:24px;margin-top:12px;color:#fca5a5;font-weight:700;line-height:1.45}
+.grs-auth-user{background:rgba(255,255,255,.07);border:1px solid rgba(201,164,92,.65);border-radius:16px;padding:16px;line-height:1.6;word-break:break-word}
+#grsAccountLink,#grsOrdersLink,#grsSignLink{background:#071426!important;color:#f3d98b!important;border:1px solid #c9a45c!important;border-radius:14px!important;margin:7px 18px!important;padding:14px 18px!important}
+.grs-auth-order{margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(201,164,92,.45);border-radius:16px;padding:16px;line-height:1.6}
+</style>
+<div id="grsAuth" role="dialog" aria-modal="true" aria-label="GRS BD account">
+ <div class="grs-auth-card">
+  <button class="grs-auth-close" onclick="grsCloseAuth()" aria-label="Close">✕</button>
+  <div class="grs-auth-logo">GRS <span>BD</span></div>
+  <div id="grsAuthBody"></div>
+ </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function(){
+ var cfg={apiKey:"AIzaSyAV9-4k6h0WQdmpdK_bBhmQ4SYsz9GnRVc",authDomain:"grs-bd.firebaseapp.com",projectId:"grs-bd",storageBucket:"grs-bd.firebasestorage.app",messagingSenderId:"746921697976",appId:"1:746921697976:web:fcf5a7bcedd04d03fa8a4d",measurementId:"G-D5S5SKGYQN"};
+ var user=null,mode='signin',view='auth';
+ try{if(!firebase.apps.length)firebase.initializeApp(cfg);}catch(e){}
+ function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function msg(t,ok){var m=document.getElementById('grsAuthMsg');if(m){m.textContent=t||'';m.style.color=ok?'#86efac':'#fca5a5'}}
+ function friendly(e){
+  var c=(e&&e.code)||'';
+  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Email or password vul ache.';
+  if(c.includes('email-already-in-use'))return 'Ei email diye account ache. Sign in koren.';
+  if(c.includes('weak-password'))return 'Password kompokkhe 6 character den.';
+  if(c.includes('invalid-email'))return 'Sothik email den.';
+  if(c.includes('popup-closed'))return 'Google sign in bondho hoye geche.';
+  if(c.includes('unauthorized-domain'))return 'Domain permission ekhono ready na.';
+  return 'Problem hoyeche, abar try koren.';
+ }
+ function renderMenu(){
+  var panel=document.querySelector('.side-panel');if(!panel)return;
+  ['grsAccountLink','grsOrdersLink','grsSignLink'].forEach(function(id){var x=document.getElementById(id);if(x)x.remove()});
+  var cart=[...panel.querySelectorAll('a')].find(function(a){return a.textContent.includes('Cart / Checkout')});
+  function add(id,text,fn){var a=document.createElement('a');a.id=id;a.href='#';a.textContent=text;a.onclick=function(e){e.preventDefault();panel.closest('.side-menu').classList.remove('open');fn()};panel.insertBefore(a,cart||null)}
+  add('grsAccountLink','👤 Account',function(){grsOpenAuth('account')});
+  add('grsOrdersLink','📦 Orders',function(){grsOpenAuth('orders')});
+  add('grsSignLink',user?'🚪 Sign out':'🔐 Sign in',function(){if(user)grsSignOut();else grsOpenAuth('auth')});
+ }
+ function authHtml(){
+  var create=mode==='create';
+  return '<div class="grs-auth-sub">'+(create?'Create your GRS BD account':'Welcome back to GRS BD')+'</div>'+
+  '<button class="grs-auth-google" onclick="grsGoogle()">G&nbsp;&nbsp;Continue with Google</button><div class="grs-auth-or">or</div>'+
+  (create?'<label>Your name</label><input id="grsAuthName" autocomplete="name" placeholder="Your name">':'')+
+  '<label>Email</label><input id="grsAuthEmail" type="email" autocomplete="email" placeholder="you@example.com">'+
+  '<label>Password</label><input id="grsAuthPass" type="password" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="Password">'+
+  (create?'':'<div style="text-align:right"><button class="grs-auth-link" onclick="grsForgot()">Forgot password?</button></div>')+
+  '<button class="grs-auth-main" onclick="grsEmailAuth()">'+(create?'Create account':'Sign in')+'</button>'+
+  '<div style="text-align:center;margin-top:10px">'+(create?'Already have an account? ':'New customer? ')+'<button class="grs-auth-link" onclick="grsToggleAuth()">'+(create?'Sign in':'Create account')+'</button></div>'+
+  '<div id="grsAuthMsg" class="grs-auth-msg"></div>';
+ }
+ function accountHtml(){
+  var name=user.displayName||'GRS BD Customer',email=user.email||'';
+  var cart=[];try{cart=JSON.parse(localStorage.getItem('grs_cart')||'[]')}catch(e){}
+  var orders=cart.length?cart.map(function(x){return '<div>◆ '+esc(x.name||x.n||x.title||'Game')+'</div>'}).join(''):'<div>No pending order in cart.</div>';
+  return '<div class="grs-auth-sub">'+(view==='orders'?'Your orders':'Your account')+'</div>'+
+  '<div class="grs-auth-user"><b>'+esc(name)+'</b><br>'+esc(email)+'</div>'+
+  '<div class="grs-auth-order"><b style="color:#f3d98b">Orders</b>'+orders+'<div style="color:#d8e2f0;margin-top:8px">Order confirm Messenger / WhatsApp e hobe.</div></div>'+
+  '<button class="grs-auth-main" onclick="grsCloseAuth();openCart()">View Cart / Checkout</button>'+
+  '<button class="grs-auth-main" style="background:#fff" onclick="grsSignOut()">Sign out</button><div id="grsAuthMsg" class="grs-auth-msg"></div>';
+ }
+ function render(){document.getElementById('grsAuthBody').innerHTML=user?accountHtml():authHtml();renderMenu()}
+ window.grsOpenAuth=function(v){view=v||'auth';render();document.getElementById('grsAuth').classList.add('open')};
+ window.grsCloseAuth=function(){document.getElementById('grsAuth').classList.remove('open')};
+ window.grsToggleAuth=function(){mode=mode==='create'?'signin':'create';render()};
+ window.grsGoogle=function(){msg('Google khulche...',true);firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){grsCloseAuth()}).catch(function(e){msg(friendly(e))})};
+ window.grsEmailAuth=function(){
+  var email=document.getElementById('grsAuthEmail').value.trim(),pass=document.getElementById('grsAuthPass').value;
+  if(!email||!pass){msg('Email ar password den.');return}
+  msg('Wait koren...',true);
+  if(mode==='create'){
+   var name=document.getElementById('grsAuthName').value.trim();
+   firebase.auth().createUserWithEmailAndPassword(email,pass).then(function(r){return name?r.user.updateProfile({displayName:name}):null}).then(function(){render();msg('Account ready.',true)}).catch(function(e){msg(friendly(e))});
+  }else{
+   firebase.auth().signInWithEmailAndPassword(email,pass).then(function(){grsCloseAuth()}).catch(function(e){msg(friendly(e))});
+  }
+ };
+ window.grsForgot=function(){
+  var email=document.getElementById('grsAuthEmail').value.trim();
+  if(!email){msg('Age email likhen.');return}
+  firebase.auth().sendPasswordResetEmail(email).then(function(){msg('Password reset email pathano hoyeche.',true)}).catch(function(e){msg(friendly(e))});
+ };
+ window.grsSignOut=function(){firebase.auth().signOut().then(function(){user=null;render();grsCloseAuth()})};
+ document.getElementById('grsAuth').addEventListener('click',function(e){if(e.target===this)grsCloseAuth()});
+ try{firebase.auth().onAuthStateChanged(function(u){user=u;render()})}catch(e){render()}
+ renderMenu();
+})();
+</script>
+</body></html>
