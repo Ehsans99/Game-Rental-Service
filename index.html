@@ -13974,7 +13974,7 @@ function openM(g, sectionKey = 'G') {
       <select class="buy-select" id="buyVariant">${variants.map(v=>`<option value="${escHtml(v.t)}">${escHtml(variantLabel(v.t))}</option>`).join("")}</select>
       <div class="slot-status">${slotCount(g.n)===0?"● Booked":slotCount(g.n)===1?"● Only 1 left":"● Ready to rent"}</div>
       <div class="buy-grid"><button class="buy-btn add-cart" id="addCartBtn">Add to Cart</button><button class="buy-btn buy-now" id="buyNowBtn">Buy Now</button></div>
-      <a class="buy-btn wide-btn wa-btn" id="waOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">WhatsApp Order</a>
+      <div style="background:#07163d;color:#fff;padding:14px;border-radius:14px;margin:10px 0">◆ GRS Auto Price Drop<br>After 1 month: 700 / 600<br>After 6 months: 600 / 500<br>After 1 year: 400 / 300</div><button class="buy-btn wide-btn" id="grsDirectInvoiceBtn" style="width:100%;background:#07163d;color:#f3d27a">◆ Create Invoice</button><a class="buy-btn wide-btn wa-btn" id="waOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">WhatsApp Order</a>
       <a class="buy-btn wide-btn" id="msOrderBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#2563eb">Messenger Order</a>
       <div class="wish-grid"><button class="wish-btn" id="wishBtn">${WISH.includes(g.n)?"♥ Wishlisted":"♡ Wishlist"}</button></div>
       
